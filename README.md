@@ -58,6 +58,7 @@ executables with `nsc native` requires Rust and a matching library build.
 | Can I recover the original source? | [.nsp packages](NOESIS/docs/NSP.md) retain source and graph. A standalone .nsb contains the graph only. |
 | How do I reproduce the timings? | [Signed integer benchmark](NOESIS/benchmarks/precision/recheck.py) and [Windows distribution samples](NOESIS/benchmarks/precision/public-05.json) |
 | How does it compare with Rust, JavaScript and Python? | [Four-language comparison](NOESIS/benchmarks/cross/README.md) and [source files](NOESIS/benchmarks/cross) |
+| How many tokens do the examples use? | [Token counts for six functions and 17 programs](NOESIS/benchmarks/cross/TOKENS.md) |
 
 Open [the local gallery](NOESIS/showcase/index.html) in a browser after
 downloading the source. It includes 17 examples with node counts and source

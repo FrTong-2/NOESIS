@@ -138,6 +138,7 @@ assert VM(decode(binary), [41]).run() == b"42\n"
 | 怎样写出可读的程序 | [新语义与原生编译](docs/NATIVE.md) · [示例及输出](showcase/report.json) |
 | 哪些场景快于 Python | [0.5 乘除实测及 0.4 对照](benchmarks/precision/README.md) |
 | 和 Rust、JavaScript、Python 相比如何 | [四种语言横向实测](benchmarks/cross/README.md) |
+| 写同样的函数需要多少 Token | [六个函数和 17 个完整程序的分词实测](benchmarks/cross/TOKENS.zh-CN.md) |
 | 为何采用这个计算模型 | [架构分析](ARCHITECTURE.md) · [决策记录](DECISIONS.md) |
 | 如何写程序与解释错误 | [28 条指令和运行契约](SPEC.md) |
 | 如何实现另一个加载器 | [位级格式、增量与专用词表](BINARY_FORMAT.md) |
