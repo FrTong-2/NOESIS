@@ -367,42 +367,49 @@ pub(crate) fn compile_mode(
         return Err("source exceeds 1 MiB".into());
     }
     let text = std::str::from_utf8(source).map_err(|_| "source must be valid UTF-8")?;
-    // Bound syntactic depth and expansion independently of the calling thread's stack.
+    // Browser workers have no OS threads. The wasm linker sets their stack size.
+    #[cfg(target_arch = "wasm32")]
+    return compile_text(text, optimize, motion, formulas);
+    #[cfg(not(target_arch = "wasm32"))]
     std::thread::scope(|scope| {
         std::thread::Builder::new()
             .stack_size(32 << 20)
             .spawn_scoped(scope, move || {
-                let stmts = syntax::parse(text)?;
-                // Check the original expansion first. A shortcut must not
-                // bypass source limits or turn ill-typed code into a value.
-                let mut result = Compiler::build(&stmts, optimize, motion, false);
-                if motion
-                    && result
-                        .as_ref()
-                        .is_err_and(|e| e.contains("register pressure"))
-                {
-                    result = Compiler::build(&stmts, optimize, false, false);
-                }
-                match result {
-                    Err(e) if optimize && e.contains("register pressure") => {
-                        Compiler::build(&stmts, false, false, false)
-                    }
-                    Ok(mut original) => {
-                        // The first pass counts candidates. Extra registers
-                        // or nodes might push the rewritten graph over budget.
-                        if formulas && original.closed_sums > 0 {
-                            if let Ok(faster) = Compiler::build(&stmts, true, motion, true) {
-                                return Ok(faster);
-                            }
-                        }
-                        original.closed_sums = 0;
-                        Ok(original)
-                    }
-                    result => result,
-                }
+                compile_text(text, optimize, motion, formulas)
             })
             .map_err(|e| e.to_string())?
             .join()
             .map_err(|_| "compiler worker failed".to_string())?
     })
+}
+
+fn compile_text(text: &str, optimize: bool, motion: bool, formulas: bool) -> Res<Compilation> {
+    let stmts = syntax::parse(text)?;
+    // Check the original expansion first. A shortcut must not
+    // bypass source limits or turn ill-typed code into a value.
+    let mut result = Compiler::build(&stmts, optimize, motion, false);
+    if motion
+        && result
+            .as_ref()
+            .is_err_and(|e| e.contains("register pressure"))
+    {
+        result = Compiler::build(&stmts, optimize, false, false);
+    }
+    match result {
+        Err(e) if optimize && e.contains("register pressure") => {
+            Compiler::build(&stmts, false, false, false)
+        }
+        Ok(mut original) => {
+            // The first pass counts candidates. Extra registers
+            // or nodes might push the rewritten graph over budget.
+            if formulas && original.closed_sums > 0 {
+                if let Ok(faster) = Compiler::build(&stmts, true, motion, true) {
+                    return Ok(faster);
+                }
+            }
+            original.closed_sums = 0;
+            Ok(original)
+        }
+        result => result,
+    }
 }

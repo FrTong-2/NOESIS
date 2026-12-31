@@ -1,5 +1,7 @@
 //! Independent NSB decoder and deterministic NVM execution engine.
 pub mod aot;
+#[cfg(target_arch = "wasm32")]
+mod browser;
 pub mod compiler;
 pub mod debug;
 pub mod decimal;

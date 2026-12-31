@@ -1,16 +1,18 @@
 <p align="center">
-  <img src="NOESIS/brand/noesis.png" width="196" alt="NOESIS">
+  <img src="NOESIS/brand/noesis.png" width="210" alt="NOESIS">
 </p>
 
-<h1 align="center">NOESIS</h1>
+<p align="center"><strong>Write the math. Run it exactly. Inspect every step.</strong></p>
+<p align="center">
+  <a href="https://frtong-2.github.io/NOESIS/"><strong>▶ Open Playground</strong></a> ·
+  <a href="NOESIS/docs/LANGUAGE.md">Language guide</a> ·
+  <a href="https://github.com/FrTong-2/NOESIS/releases">Windows downloads</a> ·
+  <a href="NOESIS/README.md">中文版</a>
+</p>
 
-[Windows downloads](https://github.com/FrTong-2/NOESIS/releases) · [中文指南](NOESIS/README.md) · [Examples](NOESIS/showcase) · [Contributing](NOESIS/CONTRIBUTING.md) · [MIT license](LICENSE)
-
-NOESIS is an experimental programming language for exact integer computation.
-It compiles readable expressions into a graph that you can inspect, execute,
-step through, or compile to a standalone program. The project explores whether
-the same representation can help people and AI systems check generated code.
-Its effect on AI coding accuracy remains an open question.
+NOESIS is an experimental language for exact integer computation. Its compiler
+turns expressions into a graph you can inspect, run or compile to a standalone
+program. Try the examples in your browser without installing anything.
 
 ## A sum without a loop
 
@@ -23,10 +25,28 @@ cost(i) = i**3 + 3*i**2 + 2*i
 out sum(cost(i) for i in 1..input())
 ```
 
-At 1,000 items the answer is `251502751500`. The unoptimized graph executes
-13,007 instructions. The compiler recognizes the polynomial and computes
-the same answer in 34 instructions. At one billion items it still takes 34
-instructions, though individual arithmetic operations cost more as integers grow.
+[Run this example →](https://frtong-2.github.io/NOESIS/#polynomial)  Toggle **Optimize** and run again.
+
+| Input | Output | Original steps | Optimized steps |
+| ---: | ---: | ---: | ---: |
+| 1,000 | `251502751500` | 13,007 | **34** |
+| 50,000 | `1562687506875075000` | 650,007 | **34** |
+
+The compiler recognizes a polynomial and generates an equivalent formula.
+At one billion items it still takes 34 instructions, though wider integers
+can increase the time spent on each operation.
+
+## Explore NOESIS
+
+| [Derivatives ↗](https://frtong-2.github.io/NOESIS/#slope) | [Matrix powers ↗](https://frtong-2.github.io/NOESIS/#transform) | [Recurrences ↗](https://frtong-2.github.io/NOESIS/#fib) |
+| --- | --- | --- |
+| `diff(loss, x)` | `matpow(step, 12) @ state` | `fold(advance, initial, 1..n)` |
+| Compute a value and slope together. | Apply a transformation 12 times. | Update a record at each step. |
+
+[Syntax reference](NOESIS/docs/LANGUAGE.md) · [17 examples](NOESIS/showcase) · [Contributing](NOESIS/CONTRIBUTING.md) · [MIT license](LICENSE)
+
+<details>
+<summary><strong>Local build, tests and downloads</strong></summary>
 
 ## Build and run
 
@@ -48,7 +68,10 @@ native tools and viewers, so you can run `.\nsrun.cmd showcase\slope.ns --input 
 from its `NOESIS` directory without a compiler. Building new standalone
 executables with `nsc native` requires Rust and a matching library build.
 
-## Explore the implementation
+</details>
+
+<details>
+<summary><strong>Implementation notes and research</strong></summary>
 
 | Question | Starting point |
 | --- | --- |
@@ -63,6 +86,8 @@ executables with `nsc native` requires Rust and a matching library build.
 Open [the local gallery](NOESIS/showcase/index.html) in a browser after
 downloading the source. It includes 17 examples with node counts and source
 locations. The [legacy gallery](NOESIS/readable/index.html) preserves earlier graphs.
+
+</details>
 
 ## Scope
 

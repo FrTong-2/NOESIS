@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Edit and run NOESIS in your browser. Explore exact integer mathematics and inspect the compiled graph.">
+<title>NOESIS Playground</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="./"><span class="mark"><img src="./noesis.png" alt=""></span>NOESIS</a>
+<span class="version">0.5</span>
+<a data-t="guide" class="guide" href="https://github.com/FrTong-2/NOESIS/blob/main/NOESIS/docs/LANGUAGE.md" target="_blank" rel="noopener">Language guide</a>
+<a href="https://github.com/FrTong-2/NOESIS" target="_blank" rel="noopener">GitHub ↗</a>
+<button id="lang">中文</button>
+</nav></header>
+<main>
+<div class="intro"><h1 data-t="title">Playground</h1><span class="local" data-t="local">Runs locally in your browser</span></div>
+<div class="tools">
+<select id="example" aria-label="Example"></select>
+<label class="toggle"><input id="opt" type="checkbox" checked><span data-t="opt">Optimize</span></label>
+<button id="run" disabled><span id="action">Run</span><kbd>Ctrl ↵</kbd></button>
+</div>
+<div class="workspace">
+<section class="editor">
+<div class="bar"><span id="filename">polynomial.ns</span><button id="reset" data-t="reset">Reset</button><button id="save" data-t="save">Save .ns ↓</button></div>
+<div class="writing">
+<pre id="lines" aria-hidden="true"></pre>
+<pre id="paint" aria-hidden="true"></pre>
+<textarea id="code" aria-label="NOESIS source" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+</div>
+<label class="args"><span data-t="input">Input</span><input id="args" spellcheck="false" autocomplete="off" placeholder="Space-separated integers" maxlength="32768"></label>
+</section>
+<section class="results">
+<div class="bar"><button class="tab" id="out" aria-pressed="true" data-t="output">Output</button><button class="tab" id="ir" aria-pressed="false" data-t="ir">Instructions</button><button id="copy" data-t="copy">Copy</button></div>
+<div class="panel"><small role="status" id="status">Loading…</small>
+<pre id="value" tabindex="0"></pre></div>
+<div class="stats">
+<div><strong id="steps">—</strong><span data-t="steps">Steps</span></div>
+<div><strong id="nodes">—</strong><span data-t="nodes">Nodes</span></div>
+<div><strong id="sums">—</strong><span data-t="sums">Sums rewritten</span></div>
+</div></section>
+</div>
+<p id="hint"></p>
+<details><summary data-t="quick">Syntax at a glance</summary>
+<div id="reference"></div>
+<a class="guide" data-t="guide" href="https://github.com/FrTong-2/NOESIS/blob/main/NOESIS/docs/LANGUAGE.md" target="_blank" rel="noopener">Language guide</a>
+</details>
+<footer><span data-t="limits">4,096 bits per integer · 1,000,000 steps · 128 KiB source and input</span><a href="./licenses.txt" data-t="licenses">Licenses</a></footer>
+</main>
+<noscript>Enable JavaScript and WebAssembly to run NOESIS.</noscript>
+</body></html>

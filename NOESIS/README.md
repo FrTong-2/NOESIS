@@ -1,10 +1,18 @@
 <p align="center">
-  <img src="brand/noesis.png" width="196" alt="NOESIS">
+  <img src="brand/noesis.png" width="210" alt="NOESIS">
 </p>
 
-# NOESIS 0.5
+<p align="center"><strong>用可读的数学表达式描述计算，查看编译器如何执行每一步。</strong></p>
+<p align="center">
+  <a href="https://frtong-2.github.io/NOESIS/"><strong>▶ 在线运行</strong></a> ·
+  <a href="docs/LANGUAGE.zh-CN.md">语法手册</a> ·
+  <a href="https://github.com/FrTong-2/NOESIS/releases">Windows 版</a> ·
+  <a href="docs/LANGUAGE.md">English</a>
+</p>
 
-[Windows 版下载](https://github.com/FrTong-2/NOESIS/releases) · [可读源码](showcase/programs.txt) · [数学指南](docs/MATH.md)
+## 第一个 NOESIS 程序
+
+打开[在线实验室](https://frtong-2.github.io/NOESIS/#polynomial)，直接修改代码或输入，无需安装。点击「运行」查看结果，切换「自动优化」后再次运行，对比两次执行步数。
 
 0.5 会把符合条件的区间求和编译成等价的整数公式。以[三次多项式求和](showcase/polynomial.ns)为例，输入 1000 时，逐项累加和公式都得到 `251502751500`，执行步数从 13,007 降到 34。详见[中文数学指南](docs/MATH.md)和[推导与测试记录](docs/CLOSED_SUMS.md)。
 
@@ -18,7 +26,7 @@ loss(x) = (x - 3)**2 + 2*x
 out diff(loss, input())
 ```
 
-**第一次使用**　下载后用浏览器打开 [17 个示例](showcase/index.html)，可以对照源码、计算节点和执行步数，也可以直接读[英文源码合集](showcase/programs.txt)。上面的程序输入 `5`，依次输出函数值 `14` 和导数 `6`。Windows 发布包内双击 `nsread.exe` 可查看 `.ns`、`.nsp` 和 `.nsb`。在 NOESIS 目录打开 PowerShell 即可试算。
+[运行上面的求导示例](https://frtong-2.github.io/NOESIS/#slope)，输入 `5`，依次输出函数值 `14` 和导数 `6`。下载后用浏览器打开 [17 个离线示例](showcase/index.html)，可以对照源码、计算节点和执行步数，也可以直接读[英文源码合集](showcase/programs.txt)。Windows 发布包内双击 `nsread.exe` 可查看 `.ns`、`.nsp` 和 `.nsb`。在 NOESIS 目录打开 PowerShell 即可试算。
 
 ```powershell
 .\nsrun showcase\slope.ns --input 5
