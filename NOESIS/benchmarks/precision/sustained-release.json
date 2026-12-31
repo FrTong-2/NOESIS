@@ -1,0 +1,316 @@
+{
+  "started_utc": "2026-12-31T10:15:58.532124+00:00",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "implementation": "CPython",
+  "system": "Windows-10-10.0.19045-SP0",
+  "processor": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+  "compiler": "NOESIS 0.4.0",
+  "files_sha256": {
+    "nsc.exe": "dbebbedc08eef60424fe4ec38a6fbfef4f10f8907dd158d61427b6db29fb767d",
+    "nsbatch.exe": "f40159ed14ac0577f3dc64deb565f4ed0ecb68ec4da5414275c9204b7b783c31",
+    "compare.py": "2cda8037c552c57ce2bde1be353aeb72c146fc85f49a9e1e990359ea80556b1c",
+    "run.py": "ffb2375cc6df26e2380a2083303c0e92537747d6c15283ea6d712519669f2c63",
+    "sustained.py": "7c773e63eb50ab6957e47210edeeb679d15c19d0f77d48998f9f516e39c3e89f"
+  },
+  "seed": 9142,
+  "rounds": 6,
+  "warmups": 1,
+  "python_flags": [
+    "-S"
+  ],
+  "order": "python, nsbatch, optional python_math. Rotate left after each measured round.",
+  "timing": "Fresh process per sample, including startup, decimal I/O and exit. No subtraction.",
+  "validation": "Every warmup and sample checked byte for byte against repeated reference output.",
+  "builds": {
+    "fibonacci": {
+      "source": "readable/fibonacci.ns",
+      "source_sha256": "c1a6750ad319fd07186616b927687e9427e9b0aff6627dded5cb6a4fa92f214c",
+      "graph_sha256": "104d697436d0e55efaf5f698395da8f9fbcb52b9953b894d2cdd4fc179d7fb0a"
+    },
+    "pell": {
+      "source": "benchmarks/precision/pell.ns",
+      "source_sha256": "e4d0855ee4020a57237d2ca67a657891dbd0fae8e77be0f694e5f2387bd82ad3",
+      "graph_sha256": "7605441016c4896021ace6f19ae3217365da2b2791d4cef4f2ef0266e3c2be40"
+    },
+    "factorial": {
+      "source": "benchmarks/precision/factorial.ns",
+      "source_sha256": "5c3aeaaf34a709e8997088aeaf0c282cbf2d29e4eb84714226537c571002dd8a",
+      "graph_sha256": "9f7efd6ca4cd5e87abd35e6c9f01d9e638a6a4aef611c054a61a3df16529a127"
+    },
+    "binomial": {
+      "source": "benchmarks/precision/binomial.ns",
+      "source_sha256": "fc7b4b57e15a54de5f859a7e2844aa84d4a91548e3ecd79589be3787ef051599",
+      "graph_sha256": "2baad1ae85c5d27802f8238e3b966fdc69c74b12cddcde3211c9d12b5e2b74b1"
+    },
+    "signed_mul": {
+      "source": "benchmarks/precision/signed_mul.ns",
+      "source_sha256": "311e0cafb500f452203868809d7a5b99bd922734e9a35f19e720a755b3e76d03",
+      "graph_sha256": "78eb5487e7f07e963c084e70cdcaada1f1123fe1185a54517374b664b8becfeb"
+    },
+    "signed_div": {
+      "source": "benchmarks/precision/signed_div.ns",
+      "source_sha256": "df46b530b202a0048861c507a7eb6e9659d413a3319f4e6c4c3f1104cf090ba8",
+      "graph_sha256": "174ec4bc05a15e83996b93d7e0c62c32e1eec7dc4de8103e621c5e6079fb3d95"
+    }
+  },
+  "cases": {
+    "empty": {
+      "copies": 1,
+      "rows": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "median_ms": {
+        "python": 19.97705,
+        "nsbatch": 5.2684
+      },
+      "samples_ns": {
+        "python": [
+          19827200,
+          20167700,
+          19734400,
+          19562800,
+          20126900,
+          20632800
+        ],
+        "nsbatch": [
+          5419400,
+          5154500,
+          5349600,
+          5145200,
+          5264600,
+          5272200
+        ]
+      }
+    },
+    "fib_small": {
+      "copies": 8,
+      "rows": 65536,
+      "input_bytes": 262144,
+      "output_bytes": 2464768,
+      "input_sha256": "8eb2ed240d381b259e024453442b3ae8b1a99db7f784a855b46e275669312599",
+      "output_sha256": "c4f7d6071a83f1f7b844539b96f1c251a4cc97272914836e2182c926d5b43e98",
+      "median_ms": {
+        "python": 531.4866,
+        "nsbatch": 185.64625
+      },
+      "samples_ns": {
+        "python": [
+          531184500,
+          539587500,
+          529837200,
+          537442900,
+          526832500,
+          531788700
+        ],
+        "nsbatch": [
+          185890700,
+          187412600,
+          184862100,
+          185401800,
+          184851300,
+          186568700
+        ]
+      }
+    },
+    "fib_large": {
+      "copies": 4,
+      "rows": 3072,
+      "input_bytes": 14792,
+      "output_bytes": 1271912,
+      "input_sha256": "8bdec407f3bd485195140c947d675938edef00dbd7a50d0744d65d8f45aaa1bb",
+      "output_sha256": "f3cfb3090e0e7bbcea783ef9d2d5511fe55bd2b9dcae88c256713651d2d6156b",
+      "median_ms": {
+        "python": 409.9462,
+        "nsbatch": 204.4524
+      },
+      "samples_ns": {
+        "python": [
+          404096200,
+          416631900,
+          422679400,
+          405568600,
+          413180100,
+          406712300
+        ],
+        "nsbatch": [
+          208671000,
+          204287700,
+          204490600,
+          204414200,
+          204135400,
+          204857200
+        ]
+      }
+    },
+    "pell": {
+      "copies": 4,
+      "rows": 2048,
+      "input_bytes": 9820,
+      "output_bytes": 1357456,
+      "input_sha256": "8a4ef41e80dd9b6a552d5687a69161d4f4bdec85be3dd058267daf940952a06f",
+      "output_sha256": "c0ea379638c03e2fdf84ca22a03952a44f80b82a1fcd61973f4eec545c332ec8",
+      "median_ms": {
+        "python": 587.48885,
+        "nsbatch": 296.2035
+      },
+      "samples_ns": {
+        "python": [
+          582744500,
+          586929300,
+          588115600,
+          588503300,
+          587953700,
+          587024000
+        ],
+        "nsbatch": [
+          298902500,
+          296392400,
+          296835900,
+          295923800,
+          296014600,
+          295527200
+        ]
+      }
+    },
+    "factorial": {
+      "copies": 8,
+      "rows": 12288,
+      "input_bytes": 48080,
+      "output_bytes": 7617648,
+      "input_sha256": "2fc07659316c09cfe50f49f4087641e83667db15814328d97cab6931237749d2",
+      "output_sha256": "e4b4b12d65f4fef0070a448c35fe93a61188de70235a003ac0c70fadd9fbc8d5",
+      "median_ms": {
+        "python": 455.1821,
+        "nsbatch": 268.46095,
+        "python_math": 196.7724
+      },
+      "samples_ns": {
+        "python": [
+          460078000,
+          454309000,
+          455756100,
+          454608100,
+          463642800,
+          453748300
+        ],
+        "nsbatch": [
+          268170200,
+          267371100,
+          267671600,
+          271921000,
+          269703800,
+          268751700
+        ],
+        "python_math": [
+          195954700,
+          199448600,
+          196554800,
+          196990000,
+          211389000,
+          195211600
+        ]
+      }
+    },
+    "binomial": {
+      "copies": 4,
+      "rows": 2048,
+      "input_bytes": 8636,
+      "output_bytes": 889376,
+      "input_sha256": "b8f727055208da05c58d55ec3df67b0d97a0444276854249ddfbd7ebf8de4718",
+      "output_sha256": "35612ad5e6245a2be52f9bdb1dfa639efeabc14496c77a7f3c1c236cfae7478f",
+      "median_ms": {
+        "python": 573.08165,
+        "nsbatch": 465.00125,
+        "python_math": 229.702
+      },
+      "samples_ns": {
+        "python": [
+          582113800,
+          567961600,
+          579447200,
+          569645700,
+          572500900,
+          573662400
+        ],
+        "nsbatch": [
+          468511600,
+          465107800,
+          466483100,
+          460655000,
+          462287300,
+          464894700
+        ],
+        "python_math": [
+          229808100,
+          229164900,
+          230961700,
+          229595900,
+          230042800,
+          229194200
+        ]
+      }
+    },
+    "signed_mul": {
+      "copies": 8,
+      "rows": 16384,
+      "input_bytes": 15285760,
+      "output_bytes": 15253304,
+      "input_sha256": "1975f0f2a8db66768511b444cb741734078632e7f62903d1f6717c1198e20a8e",
+      "output_sha256": "de69bb0d8e40ef10f058469d246ddd4e92d3100a527c87ebf7a929a2566c93a0",
+      "median_ms": {
+        "python": 399.38425,
+        "nsbatch": 415.7255
+      },
+      "samples_ns": {
+        "python": [
+          399790000,
+          395876300,
+          398978500,
+          400689400,
+          400911200,
+          396864700
+        ],
+        "nsbatch": [
+          417076800,
+          415409200,
+          410526300,
+          416041800,
+          423026900,
+          411841900
+        ]
+      }
+    },
+    "signed_div": {
+      "copies": 8,
+      "rows": 16384,
+      "input_bytes": 18288448,
+      "output_bytes": 11954760,
+      "input_sha256": "08ab3a63564d4fa6511d565aa735bd7ce32d1918fe675a1f3196c95f9c4ecf27",
+      "output_sha256": "e1ee873f6c41d12c3ef0d40899c923103c8b3938deb5e22b69b742c992a3b29c",
+      "median_ms": {
+        "python": 362.9833,
+        "nsbatch": 367.90475
+      },
+      "samples_ns": {
+        "python": [
+          363708200,
+          362258400,
+          360323900,
+          361228400,
+          363907600,
+          369263100
+        ],
+        "nsbatch": [
+          365647900,
+          366461200,
+          367360000,
+          368449500,
+          374159500,
+          372586800
+        ]
+      }
+    }
+  }
+}

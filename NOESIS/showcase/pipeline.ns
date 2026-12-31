@@ -1,0 +1,4 @@
+even(x) = x % 2 == 0
+square(x) = x * x
+
+out sum(square(i) for i in 1..input() if even(i)) |> min(100)

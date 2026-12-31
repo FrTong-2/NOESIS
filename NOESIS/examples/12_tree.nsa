@@ -1,0 +1,74 @@
+# 二叉树 · 递归中序遍历
+@ 0
+# [value,left,right], zero is null. r8 is the frame pointer.
+0 const 240 10 1
+1 const 241 4 2
+2 store 240 241 3
+3 inc 240 4
+4 const 241 13 5
+5 store 240 241 6
+6 inc 240 7
+7 const 241 16 8
+8 store 240 241 9
+9 inc 240 10
+10 const 241 2 11
+11 store 240 241 12
+12 inc 240 13
+13 const 241 19 14
+14 store 240 241 15
+15 inc 240 16
+16 const 241 22 17
+17 store 240 241 18
+18 inc 240 19
+19 const 241 6 20
+20 store 240 241 21
+21 inc 240 22
+22 const 241 0 23
+23 store 240 241 24
+24 inc 240 25
+25 const 241 0 26
+26 store 240 241 27
+27 inc 240 28
+28 const 241 1 29
+29 store 240 241 30
+30 inc 240 31
+31 const 241 0 32
+32 store 240 241 33
+33 inc 240 34
+34 const 241 0 35
+35 store 240 241 36
+36 inc 240 37
+37 const 241 3 38
+38 store 240 241 39
+39 inc 240 40
+40 const 241 0 41
+41 store 240 241 42
+42 inc 240 43
+43 const 241 0 44
+44 store 240 241 45
+45 const 0 10 46
+46 const 8 100 47
+47 call 49 48
+# done:
+48 halt
+# visit:
+49 br 0 51 50
+# empty:
+50 ret
+# nonempty:
+51 inc 8 52
+52 store 8 0 53
+53 inc 0 54
+54 load 0 0 55
+55 call 49 56
+# emit:
+56 load 0 8 57
+57 load 1 0 58
+58 out 1 59
+59 inc 0 60
+60 inc 0 61
+61 load 0 0 62
+62 call 49 63
+# leave:
+63 store 8 9 64
+64 dec 8 50 50

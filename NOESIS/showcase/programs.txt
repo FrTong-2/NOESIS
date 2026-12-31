@@ -1,0 +1,217 @@
+﻿NOESIS 0.5    Exact integer math
+在 NOESIS 目录的 PowerShell 里运行示例。每条命令都可独立执行。
+
+函数值与斜率
+
+loss(x) = (x - 3)**2 + 2*x
+
+out diff(loss, input())
+
+给定 x = 5，在整数运算中同时求出损失函数值 14 和该点的导数 6。
+.\nsrun showcase\slope.ns --input 5
+输出  14  6
+────────────────────────────────────────────────────
+
+多项式曲线
+
+coefficients = [2, 0, -3, 1]
+curve(x) = poly(coefficients, x)
+
+point = diff(curve, input())
+out point.value
+out point.slope
+
+系数从最高次排到常数项。输入 3，曲线 2x³ − 3x + 1 的值为 46，斜率为 51。
+.\nsrun showcase\curve.ns --input 3
+输出  46  51
+────────────────────────────────────────────────────
+
+循环中的不变量
+
+scale = input()
+rate = input()
+n = input()
+
+out sum((scale * rate + 3) * i for i in 1..n)
+
+每一项的公共系数为 24。首次进入循环时计算一次系数，之后直接乘以下标 i。
+.\nsrun showcase\invariant.ns --input 3 --input 7 --input 100
+输出  121200
+────────────────────────────────────────────────────
+
+连续线性变换
+
+step = [[1, 1], [0, 1]]
+state = [3, 4]
+
+out matpow(step, 12) @ state
+
+每一步都把第二个分量加到第一个分量上。12 步后结果为 3 + 12 × 4 和 4。
+.\nsrun showcase\transform.ns
+输出  51  4
+────────────────────────────────────────────────────
+
+体积与对角线之和
+
+basis = [[2, 1, 0],
+         [1, 3, 1],
+         [0, 2, 4]]
+
+out {volume: abs(det(basis)), diagonal: trace(basis)}
+
+行列式的绝对值给出三条基向量围成的体积。矩阵的迹是主对角线元素之和。
+.\nsrun showcase\volume.ns
+输出  16  9
+────────────────────────────────────────────────────
+
+误差平方和
+
+errors = [3, 7, 9] - [5, 6, 6]
+
+out sumsq(errors)
+out outer(errors, errors) |> trace
+
+直接求平方和与先求外积再取迹等价。两次计算均得 14。
+.\nsrun showcase\residual.ns
+输出  14  14
+────────────────────────────────────────────────────
+
+精确整数幂
+
+growth(base) = base**256 + 1
+
+out growth(input())
+
+输入 2，反复平方 8 次再加 1。完整输出 257 位二进制整数的十进制表示。
+.\nsrun showcase\growth.ns --input 2
+输出  115792089237316195423570985008687907853269984665640564039457584007913129639937
+────────────────────────────────────────────────────
+
+平方和
+
+square(x) = x * x
+squares(n) = sum(square(i) for i in 1..n)
+
+out squares(input())
+
+识别 square(i) 的定义，用等价的整数公式直接计算平方和。
+.\nsrun showcase\squares.ns --input 5
+输出  55
+────────────────────────────────────────────────────
+
+多项式求和
+
+cost(i) = i**3 + 3*i**2 + 2*i
+
+out sum(cost(i) for i in 1..input())
+
+编译器按次数拆分各项。即使上限从 1000 增至十亿，执行的算术指令数也保持不变。
+.\nsrun showcase\polynomial.ns --input 1000
+输出  251502751500
+────────────────────────────────────────────────────
+
+相邻两项的递推
+
+advance(s, i) = {current: s.next, next: s.current + s.next}
+fib(n) = fold(advance, {current: 0, next: 1}, 1..n).current
+
+out fib(input())
+
+状态用 current 和 next 标出相邻两项。每步同时更新两个字段，25 步后得到第 25 项。
+.\nsrun showcase\fib.ns --input 25
+输出  75025
+────────────────────────────────────────────────────
+
+一次遍历，三个统计量
+
+observe(s, x) = {
+    samples: s.samples + 1,
+    sum: s.sum + x,
+    squares: s.squares + x * x
+}
+
+initial = {samples: 0, sum: 0, squares: 0}
+out fold(observe, initial, 1..input())
+
+输入 5 就处理 1 到 5。依次输出样本数、总和与平方和，三项在同一次遍历中更新。
+.\nsrun showcase\stats.ns --input 5
+输出  5  15  55
+────────────────────────────────────────────────────
+
+筛选后计算积分
+
+even(x) = x % 2 == 0
+square(x) = x * x
+
+out sum(square(i) for i in 1..input() if even(i)) |> min(100)
+
+取 1 到 8 中的偶数，把平方相加得到 120。管道把积分送入 min，按 100 分封顶。
+.\nsrun showcase\pipeline.ns --input 8
+输出  100
+────────────────────────────────────────────────────
+
+提前结束判断
+
+divisors = [4, 2, 0]
+
+out any(12 // d >= 6 for d in divisors)
+out all(12 // d < 6 for d in divisors)
+
+12 除以 4 和 2 依次得到 3 和 6。第二项已足够确定两个判断的结果，末尾的 0 不会参与除法。
+.\nsrun showcase\short_circuit.ns
+输出  1  0
+────────────────────────────────────────────────────
+
+计数且不重复
+
+eligible(i) = i % 3 == 0 or i % 5 == 0
+
+out count(eligible(i) for i in 1..input())
+
+1 到 30 中有 14 个数能被 3 或 5 整除。15 和 30 虽然都满足两个条件，各自只计一次。
+.\nsrun showcase\count.ns --input 30
+输出  14
+────────────────────────────────────────────────────
+
+加权成绩
+
+weighted(scores, weights) = (scores @ weights) // sum(weights)
+honors(score) = score >= 90
+
+grade = [80, 90, 100] |> weighted([2, 3, 5])
+out {score: grade, honors: honors(grade)}
+
+用点积算出加权总分 930，除以总权重 10 得到 93。第二个输出表示是否达到 90 分。
+.\nsrun showcase\grade.ns
+输出  93  1
+────────────────────────────────────────────────────
+
+余额与历史最低值
+
+post(s, delta) = {
+    balance: s.balance + delta,
+    lowest: min(s.lowest, s.balance + delta)
+}
+
+changes = [15, -40, 8, 25]
+out fold(post, {balance: 20, lowest: 20}, changes)
+
+初始余额 20，入账和扣款后余额依次为 35、−5、3、28。输出最终余额和期间的最低值。
+.\nsrun showcase\ledger.ns
+输出  28  -5
+────────────────────────────────────────────────────
+
+带偏置的线性变换
+
+predict(model, x) = model.weights @ x + model.bias
+
+model = {
+    weights: [[1, 2], [-3, 1]],
+    bias: [1, 2]
+}
+out predict(model, [3, 4])
+
+用具名字段保存权重和偏置。先将二维输入乘以权重矩阵，再逐项加上偏置，得到 12 和 −3。
+.\nsrun showcase\model.ns
+输出  12  -3
+────────────────────────────────────────────────────

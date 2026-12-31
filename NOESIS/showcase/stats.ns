@@ -1,0 +1,8 @@
+observe(s, x) = {
+    samples: s.samples + 1,
+    sum: s.sum + x,
+    squares: s.squares + x * x
+}
+
+initial = {samples: 0, sum: 0, squares: 0}
+out fold(observe, initial, 1..input())

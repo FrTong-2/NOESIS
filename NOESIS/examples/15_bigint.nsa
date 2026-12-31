@@ -1,0 +1,14 @@
+# 大整数 · 2 的 256 次方加 1
+@ 0
+0 const 0 1 1
+1 const 1 2 2
+2 const 2 256 3
+# loop:
+3 dec 2 6 4
+# body:
+4 mul 0 0 1 5
+5 jump 3
+# done:
+6 inc 0 7
+7 out 0 8
+8 halt

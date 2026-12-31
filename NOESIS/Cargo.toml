@@ -1,0 +1,38 @@
+[package]
+name = "noesis-nvm"
+version = "0.5.0"
+edition = "2021"
+license = "MIT"
+description = "Experimental graph compiler and exact integer virtual machine for NOESIS"
+publish = false
+
+[lib]
+path = "vm/lib.rs"
+
+[[bin]]
+name = "nsrun"
+path = "vm/main.rs"
+
+[[bin]]
+name = "nsbatch"
+path = "vm/batch.rs"
+
+[[bin]]
+name = "nsc"
+path = "vm/nsc.rs"
+
+[[example]]
+name = "throughput"
+path = "benchmarks/throughput.rs"
+
+[[example]]
+name = "ns_speed"
+path = "benchmarks/speed/runner.rs"
+
+[dependencies]
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+unicode-ident = "1"
+crc32fast = "1.5"
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"

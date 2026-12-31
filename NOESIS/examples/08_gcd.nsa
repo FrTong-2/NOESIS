@@ -1,0 +1,14 @@
+# 欧几里得算法 · 1071 与 462
+@ 0
+0 const 0 1071 1
+1 const 1 462 2
+# test:
+2 br 1 3 7
+# body:
+3 mod 2 0 1 4
+4 mov 0 1 5
+5 mov 1 2 6
+6 jump 2
+# done:
+7 out 0 8
+8 halt

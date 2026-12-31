@@ -1,0 +1,1 @@
+out sum(1..input()) + 3

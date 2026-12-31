@@ -1,0 +1,7 @@
+predict(model, x) = model.weights @ x + model.bias
+
+model = {
+    weights: [[1, 2], [-3, 1]],
+    bias: [1, 2]
+}
+out predict(model, [3, 4])

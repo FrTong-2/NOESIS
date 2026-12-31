@@ -1,0 +1,4 @@
+step = [[1, 1], [0, 1]]
+state = [3, 4]
+
+out matpow(step, 12) @ state

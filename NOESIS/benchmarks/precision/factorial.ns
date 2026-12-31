@@ -1,0 +1,1 @@
+out product(i for i in 1..input())

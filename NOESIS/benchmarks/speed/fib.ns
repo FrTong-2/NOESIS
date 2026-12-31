@@ -1,0 +1,2 @@
+step(s, i) = [s[1], s[0] + s[1]]
+out fold(step, [0, 1], 1..input())[0]

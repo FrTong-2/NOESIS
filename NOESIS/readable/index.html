@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>NOESIS · 源码与节点</title>
+<style>
+:root {
+  --bg:#f2f5f7; --panel:#fff; --text:#142f42; --muted:#526778; --line:#d5dfe5;
+  --subtle:#f6f8fa; --teal:#006856; --tint:#e3f6f0; --hover:#edf4f6; --focus:#13789b;
+  --code:#112939; --mono:Consolas,"Cascadia Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg:#0c1922; --panel:#142837; --text:#e7f1f8; --muted:#b0c1ce; --line:#304a5b;
+    --subtle:#102331; --teal:#7ce7c3; --tint:#1d4546; --hover:#1c3648; --focus:#7de3fc;
+    --code:#0e2030;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,"Microsoft YaHei UI","PingFang SC",sans-serif}
+header{background:#102938;color:#f4fbff}
+.wrap{width:min(1440px,94%);margin:0 auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{padding:17px 0}
+.brand,.mark,.picker,.segmented,.facts{display:flex;align-items:center;gap:10px}
+.brand{font-weight:700;letter-spacing:3.5px;font-size:18px}
+.mark{font-size:14px;letter-spacing:0;color:#c9dce6;font-weight:400}
+.mark:before{content:"";height:16px;width:1px;background:#58717f;margin-left:5px}
+header small{color:#c9dce6;font-size:13px}
+main{padding:30px 0 24px}
+button,select{cursor:pointer;color:inherit;font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:7px}
+button:hover:not(:disabled){background:var(--hover)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,pre:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.picker{max-width:100%;gap:6px}
+.picker button,.picker select{padding:6px 12px;height:39px}
+.picker select{min-width:0;max-width:20em}
+.picker button{font-size:18px;line-height:1}
+.facts{flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--muted)}
+.facts b{font:600 16px var(--mono);color:var(--text);margin-right:5px}
+h1,h2,p,pre{margin:0}
+h1{font-size:clamp(23px,2.8vw,34px);line-height:1.35;font-weight:680;letter-spacing:-.02em;overflow-wrap:anywhere}
+h2{font-size:16px;font-weight:650}
+#summary{color:var(--muted);margin:8px 0 22px;overflow-wrap:anywhere}
+.layout{display:grid;gap:20px;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start}
+.left{display:grid;gap:18px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.bar{min-height:61px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.suffix{font:14px var(--mono);color:var(--muted);margin-left:6px}
+.muted{font-size:13px;color:var(--muted)}
+.source{background:var(--code);padding:13px 0;max-height:clamp(240px,40vh,480px);overflow:auto}
+.source button,.nodes button{border:0;border-radius:0;background:none;text-align:left;width:100%;display:grid;align-items:baseline}
+.source button:focus-visible,.nodes button:focus-visible{outline-offset:-3px}
+.source button{grid-template-columns:2.3em minmax(0,1fr) auto;gap:12px;padding:7px 18px 7px 8px;color:#f0f7fa;font:16px/1.7 var(--mono)}
+.source button:hover:not(:disabled){background:#203f51}
+.source button[aria-pressed=true]{background:#144b49;box-shadow:inset 4px 0 #6bf5cf}
+.source button[aria-pressed=true]:hover{background:#1f5856}
+.source button:focus-visible{outline-color:#6bf5cf}
+.line-no,.count{font:13px var(--mono);text-align:right;color:#a6bfcd;user-select:none}
+.count{font:12px system-ui,sans-serif;white-space:nowrap;color:#b3d5db}
+.source .content{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;user-select:text}
+.keyword{color:#8bead1;font-weight:600}
+.literal{color:#ffce91}
+.symbol{color:#93d3ff}
+.comment{color:#acbdc9}
+.source-foot{padding:12px 18px}
+.tool,.segmented button{padding:4px 10px;font-size:13px}
+#manual{margin:12px 0 0;width:100%;height:120px;background:var(--subtle);font:14px var(--mono);color:var(--text)}
+.io{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1.65fr);padding:17px 0}
+.io>div{padding:0 18px;min-width:0}
+.io>div+div{border-left:1px solid var(--line)}
+#comparison{padding:10px 18px;border-bottom:1px solid var(--line);background:var(--subtle);color:var(--teal);font-size:13px}
+pre{font:16px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:185px;overflow:auto;margin-top:8px}
+#output{color:var(--teal);font-size:18px}
+.segmented{padding:3px;background:var(--subtle);border:1px solid var(--line);border-radius:8px;gap:0}
+.segmented button{background:transparent;border:1px solid transparent;color:var(--muted);border-radius:5px}
+.segmented button[aria-pressed=true]{color:var(--teal);background:var(--panel);border-color:var(--line);font-weight:650}
+.detail{padding:13px 18px;min-height:85px;overflow-wrap:anywhere}
+#anchor{color:var(--teal);font-size:13px;font-weight:600}
+#annotation{margin-top:4px}
+.columns,.nodes button{grid-template-columns:4em minmax(0,1fr) 3.1em 4.1em;gap:8px;padding:7px 18px}
+.columns{display:grid;background:var(--subtle);border-block:1px solid var(--line);font-size:13px;color:var(--muted)}
+.columns span:nth-last-child(-n+2),.nodes button span:nth-last-child(-n+2){text-align:right}
+.nodes{max-height:clamp(260px,45vh,560px);overflow:auto;scrollbar-gutter:stable}
+.nodes button{font:14px/1.65 var(--mono);border-bottom:1px solid var(--line)}
+.nodes button[aria-pressed=true]{background:var(--tint);box-shadow:inset 4px 0 var(--teal)}
+.nodes button[aria-pressed=true]:hover{background:var(--tint)}
+.nodes .instruction{white-space:pre-wrap;overflow-wrap:anywhere}
+.op{color:var(--teal);font-weight:700}
+.nodes button span:first-child,.nodes button span:last-child{color:var(--muted)}
+#none{padding:22px 18px}
+.foot{padding:14px 0;line-height:1.9}
+[hidden]{display:none!important}
+@media(max-width:920px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .left{gap:14px}
+  .nodes{max-height:380px}
+  main{padding-top:20px}
+  .source{max-height:310px}
+}
+@media(max-width:580px){
+  header .wrap{padding:12px 0;gap:4px}
+  header small{width:100%}
+  .picker{width:100%}
+  .picker select{flex:1;max-width:none}
+  #summary{margin-bottom:16px}
+  .bar,.detail,.source-foot{padding:11px 12px}
+  .source button{font-size:14px;gap:8px;padding-right:12px}
+  .count{display:none}
+  .columns,.nodes button{padding:8px 10px;grid-template-columns:3.25em minmax(0,1fr) 2.6em 3.9em;gap:5px;font-size:13px}
+  .io>div{padding:0 12px}
+  .facts{gap:3px 13px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand">
+    <svg aria-hidden="true" height="26" width="27" viewBox="0 0 27 26">
+      <path d="M4 22V4L23 22V4" fill="none" stroke="#8ae7d0" stroke-width="2.5"/>
+      <g fill="#8ae7d0"><circle cx="4" cy="4" r="3.5"/><circle cx="23" cy="22" r="3.5"/></g>
+      <g fill="#fff"><circle cx="4" cy="22" r="3.5"/><circle cx="23" cy="4" r="3.5"/></g>
+    </svg>
+    NOESIS <span class="mark">源码与节点</span>
+  </div>
+  <small>离线编译记录 · 此页不运行程序</small>
+</div></header>
+<main class="wrap">
+  <div class="row">
+    <h1 id="title"></h1>
+    <nav class="picker" aria-label="浏览示例">
+      <button id="prev" aria-label="上一个示例">←</button>
+      <select id="examples" aria-label="选择示例"></select>
+      <button id="next" aria-label="下一个示例">→</button>
+    </nav>
+  </div>
+  <p id="summary"></p>
+  <div class="layout">
+    <div class="left">
+      <section class="panel">
+        <div class="bar row">
+          <h2>源程序<span class="suffix">.ns</span></h2>
+          <button class="tool" id="copy">复制源码</button>
+        </div>
+        <div class="source" id="source" aria-label="源码行"></div>
+        <div class="source-foot muted">
+          <p id="hint" aria-live="polite">点选一行，查看编译器为它生成的节点。</p>
+          <textarea id="manual" hidden readonly aria-label="手动复制源码"></textarea>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="bar row"><h2>执行记录</h2><div class="facts">
+          <span><b id="count"></b>个节点</span>
+          <span><b id="steps"></b>步</span>
+          <span><b id="bytes"></b>字节 NSB</span>
+        </div></div>
+          <div id="comparison" hidden></div>
+          <div class="io">
+          <div><div class="muted">输入</div><pre tabindex="0" id="input"></pre></div>
+          <div><div class="muted">实际输出</div><pre tabindex="0" id="output"></pre></div>
+        </div>
+      </section>
+    </div>
+    <section class="panel" id="kernel">
+      <div class="bar row">
+        <h2>内核节点<span class="suffix">NVM</span></h2>
+        <div class="segmented" role="group" aria-label="显示范围">
+          <button id="only">仅选中行</button><button id="all">全部节点</button>
+        </div>
+      </div>
+      <div class="detail" aria-live="polite"><div id="anchor"></div><p id="annotation"></p></div>
+      <div class="columns" aria-hidden="true"><span>节点</span><span>指令与参数</span><span>源行</span><span>执行次数</span></div>
+      <div class="nodes" id="nodes" aria-label="按编号排列的节点"></div>
+      <p class="muted" id="none" hidden>这行没有直接对应的节点。可以切换到全部节点查看程序。</p>
+    </section>
+  </div>
+  <p class="foot muted">点选节点可反查对应的源码行。节点按编号排列，执行时沿跳转目标前进。执行次数为 0 表示本次输入没有走到该节点。</p>
+</main>
+<script>
+"use strict";
+const cases = [{"id":"matrix","title":"矩阵乘法","summary":"两行三列乘三行两列。@ 负责相乘，结果按行依次输出。","source":"A = [[1, 2, 3], [4, 5, 6]]\nB = [[7, 8], [9, 10], [11, 12]]\nout A @ B\n","output":"58\n64\n139\n154\n","inputs":[],"steps":35,"before":37,"bytes":206,"nodes":[{"id":0,"text":"0 const 0 1 1","line":1,"visits":1},{"id":1,"text":"1 const 0 2 2","line":1,"visits":1},{"id":2,"text":"2 const 1 3 3","line":1,"visits":1},{"id":3,"text":"3 const 2 4 4","line":1,"visits":1},{"id":4,"text":"4 const 3 5 5","line":1,"visits":1},{"id":5,"text":"5 const 4 6 6","line":1,"visits":1},{"id":6,"text":"6 const 5 7 7","line":2,"visits":1},{"id":7,"text":"7 const 6 8 8","line":2,"visits":1},{"id":8,"text":"8 const 7 9 9","line":2,"visits":1},{"id":9,"text":"9 const 8 10 10","line":2,"visits":1},{"id":10,"text":"10 const 9 11 11","line":2,"visits":1},{"id":11,"text":"11 const 10 12 12","line":2,"visits":1},{"id":12,"text":"12 mul 11 0 7 13","line":3,"visits":1},{"id":13,"text":"13 add 12 5 11 14","line":3,"visits":1},{"id":14,"text":"14 mul 11 1 9 15","line":3,"visits":1},{"id":15,"text":"15 add 13 12 11 16","line":3,"visits":1},{"id":16,"text":"16 mul 11 0 8 17","line":3,"visits":1},{"id":17,"text":"17 add 0 6 11 18","line":3,"visits":1},{"id":18,"text":"18 mul 11 1 10 19","line":3,"visits":1},{"id":19,"text":"19 add 1 0 11 20","line":3,"visits":1},{"id":20,"text":"20 mul 0 2 5 21","line":3,"visits":1},{"id":21,"text":"21 mul 5 3 7 22","line":3,"visits":1},{"id":22,"text":"22 add 7 0 5 23","line":3,"visits":1},{"id":23,"text":"23 mul 0 4 9 24","line":3,"visits":1},{"id":24,"text":"24 add 5 7 0 25","line":3,"visits":1},{"id":25,"text":"25 mul 0 2 6 26","line":3,"visits":1},{"id":26,"text":"26 mul 2 3 8 27","line":3,"visits":1},{"id":27,"text":"27 add 3 0 2 28","line":3,"visits":1},{"id":28,"text":"28 mul 0 4 10 29","line":3,"visits":1},{"id":29,"text":"29 add 2 3 0 30","line":3,"visits":1},{"id":30,"text":"30 out 13 31","line":3,"visits":1},{"id":31,"text":"31 out 1 32","line":3,"visits":1},{"id":32,"text":"32 out 5 33","line":3,"visits":1},{"id":33,"text":"33 out 2 34","line":3,"visits":1},{"id":34,"text":"34 halt","line":3,"visits":1}]},{"id":"order","title":"订单满减","summary":"先把单价与数量做点积。满 100 减 20，107 元实付 87 元。","source":"合计(单价, 数量) = 单价 @ 数量\n应付(金额) = 金额 - 20 if 金额 >= 100 else 金额\n\n价格 = [18, 35, 9]\n件数 = [2, 1, 4]\nout 应付(合计(价格, 件数))\n","output":"87\n","inputs":[],"steps":20,"before":21,"bytes":126,"nodes":[{"id":0,"text":"0 const 0 18 1","line":4,"visits":1},{"id":1,"text":"1 const 1 35 2","line":4,"visits":1},{"id":2,"text":"2 const 2 9 3","line":4,"visits":1},{"id":3,"text":"3 const 3 2 4","line":5,"visits":1},{"id":4,"text":"4 const 4 1 5","line":5,"visits":1},{"id":5,"text":"5 const 4 4 6","line":5,"visits":1},{"id":6,"text":"6 mul 5 0 3 7","line":1,"visits":1},{"id":7,"text":"7 add 0 5 1 8","line":1,"visits":1},{"id":8,"text":"8 mul 1 2 4 9","line":1,"visits":1},{"id":9,"text":"9 add 2 0 1 10","line":1,"visits":1},{"id":10,"text":"10 const 0 100 11","line":2,"visits":1},{"id":11,"text":"11 lt 1 2 0 12","line":2,"visits":1},{"id":12,"text":"12 not 0 1 13","line":2,"visits":1},{"id":13,"text":"13 br 0 14 18","line":2,"visits":1},{"id":14,"text":"14 const 0 20 15","line":2,"visits":1},{"id":15,"text":"15 sub 1 2 0 16","line":2,"visits":1},{"id":16,"text":"16 mov 0 1 17","line":2,"visits":1},{"id":17,"text":"17 jump 19","line":2,"visits":1},{"id":18,"text":"18 mov 0 2 19","line":2,"visits":0},{"id":19,"text":"19 out 0 20","line":6,"visits":1},{"id":20,"text":"20 halt","line":6,"visits":1}]},{"id":"distance","title":"两点距离的平方","summary":"坐标逐项相减、平方再求和。两个可复用的定义就描述了整条公式。","source":"平方(x) = x * x\n距离平方(P, Q) = sum(平方(P - Q))\n\nout 距离平方([1, 2], [4, 6])\n","output":"25\n","inputs":[],"steps":11,"before":11,"bytes":76,"nodes":[{"id":0,"text":"0 const 0 1 1","line":4,"visits":1},{"id":1,"text":"1 const 1 2 2","line":4,"visits":1},{"id":2,"text":"2 const 2 4 3","line":4,"visits":1},{"id":3,"text":"3 const 3 6 4","line":4,"visits":1},{"id":4,"text":"4 sub 4 0 2 5","line":2,"visits":1},{"id":5,"text":"5 sub 0 1 3 6","line":2,"visits":1},{"id":6,"text":"6 mul 1 4 4 7","line":1,"visits":1},{"id":7,"text":"7 mul 2 0 0 8","line":1,"visits":1},{"id":8,"text":"8 add 0 1 2 9","line":2,"visits":1},{"id":9,"text":"9 out 0 10","line":4,"visits":1},{"id":10,"text":"10 halt","line":4,"visits":1}]},{"id":"factorial","title":"阶乘","summary":"1..10 表示含两端的整数区间。product 计算其中所有数的积。","source":"out product(1..10)\n","output":"3628800\n","inputs":[],"steps":47,"before":47,"bytes":78,"nodes":[{"id":0,"text":"0 const 0 1 1","line":1,"visits":1},{"id":1,"text":"1 const 1 10 2","line":1,"visits":1},{"id":2,"text":"2 const 2 1 3","line":1,"visits":1},{"id":3,"text":"3 mov 3 0 4","line":1,"visits":1},{"id":4,"text":"4 lt 0 1 3 5","line":1,"visits":1},{"id":5,"text":"5 br 0 10 6","line":1,"visits":1},{"id":6,"text":"6 mul 2 2 3 7","line":1,"visits":10},{"id":7,"text":"7 lt 0 3 1 8","line":1,"visits":10},{"id":8,"text":"8 br 0 9 10","line":1,"visits":10},{"id":9,"text":"9 inc 3 6","line":1,"visits":9},{"id":10,"text":"10 out 2 11","line":1,"visits":1},{"id":11,"text":"11 halt","line":1,"visits":1}]},{"id":"energy","title":"前 n 项平方和","summary":"输入 5，循环累加 1² 到 5²。区间由输入确定，编译时不需要知道上限。","source":"平方(x) = x * x\n平方和(n) = sum(平方(i) for i in 1..n)\n\nout 平方和(input())\n","output":"55\n","inputs":["5"],"steps":32,"before":32,"bytes":83,"nodes":[{"id":0,"text":"0 input 0 1","line":4,"visits":1},{"id":1,"text":"1 const 1 1 2","line":2,"visits":1},{"id":2,"text":"2 const 2 0 3","line":2,"visits":1},{"id":3,"text":"3 mov 3 1 4","line":2,"visits":1},{"id":4,"text":"4 lt 1 0 3 5","line":2,"visits":1},{"id":5,"text":"5 br 1 11 6","line":2,"visits":1},{"id":6,"text":"6 mul 1 3 3 7","line":1,"visits":5},{"id":7,"text":"7 add 2 2 1 8","line":2,"visits":5},{"id":8,"text":"8 lt 1 3 0 9","line":2,"visits":5},{"id":9,"text":"9 br 1 10 11","line":2,"visits":5},{"id":10,"text":"10 inc 3 6","line":2,"visits":4},{"id":11,"text":"11 out 2 12","line":4,"visits":1},{"id":12,"text":"12 halt","line":4,"visits":1}]},{"id":"fibonacci","title":"斐波那契","summary":"用两个相邻项作为状态。重复更新 10 次，取状态的第一项。","source":"下一步(状态, i) = [状态[1], 状态[0] + 状态[1]]\n斐波那契(n) = fold(下一步, [0, 1], 1..n)[0]\n\nout 斐波那契(input())\n","output":"55\n","inputs":["10"],"steps":69,"before":70,"bytes":97,"nodes":[{"id":0,"text":"0 input 0 1","line":4,"visits":1},{"id":1,"text":"1 const 1 0 2","line":2,"visits":1},{"id":2,"text":"2 const 2 1 3","line":2,"visits":1},{"id":3,"text":"3 mov 3 1 4","line":2,"visits":1},{"id":4,"text":"4 mov 1 2 5","line":2,"visits":1},{"id":5,"text":"5 mov 4 2 6","line":2,"visits":1},{"id":6,"text":"6 lt 2 0 4 7","line":2,"visits":1},{"id":7,"text":"7 br 2 14 8","line":2,"visits":1},{"id":8,"text":"8 add 2 3 1 9","line":1,"visits":10},{"id":9,"text":"9 mov 3 1 10","line":2,"visits":10},{"id":10,"text":"10 mov 1 2 11","line":2,"visits":10},{"id":11,"text":"11 lt 2 4 0 12","line":2,"visits":10},{"id":12,"text":"12 br 2 13 14","line":2,"visits":10},{"id":13,"text":"13 inc 4 8","line":2,"visits":9},{"id":14,"text":"14 out 3 15","line":4,"visits":1},{"id":15,"text":"15 halt","line":4,"visits":1}]},{"id":"identity","title":"单位矩阵","summary":"乘以 1 和加上 0 可以省去，但两个输入都必须读取。","source":"x = [input(), input()]\n单位矩阵 = [[1, 0], [0, 1]]\nout 单位矩阵 @ x\n","output":"20\n36\n","inputs":["20","36"],"steps":7,"before":15,"bytes":48,"nodes":[{"id":0,"text":"0 input 0 1","line":1,"visits":1},{"id":1,"text":"1 input 1 2","line":1,"visits":1},{"id":2,"text":"2 const 2 1 3","line":2,"visits":1},{"id":3,"text":"3 const 2 0 4","line":2,"visits":1},{"id":4,"text":"4 out 0 5","line":3,"visits":1},{"id":5,"text":"5 out 1 6","line":3,"visits":1},{"id":6,"text":"6 halt","line":3,"visits":1}]},{"id":"rolling","title":"余额不能为负","summary":"按顺序处理每次变动。每一步都把余额限制在零以上，不能把所有变动先相加。","source":"更新(余额, 变动) = max(0, 余额 + 变动)\nout fold(更新, 30, [-10, -25, 7, 12])\n","output":"19\n","inputs":[],"steps":29,"before":34,"bytes":188,"nodes":[{"id":0,"text":"0 const 0 30 1","line":2,"visits":1},{"id":1,"text":"1 const 1 10 2","line":2,"visits":1},{"id":2,"text":"2 const 2 0 3","line":2,"visits":1},{"id":3,"text":"3 sub 3 2 1 4","line":2,"visits":1},{"id":4,"text":"4 const 1 25 5","line":2,"visits":1},{"id":5,"text":"5 sub 4 2 1 6","line":2,"visits":1},{"id":6,"text":"6 const 1 7 7","line":2,"visits":1},{"id":7,"text":"7 const 5 12 8","line":2,"visits":1},{"id":8,"text":"8 add 6 0 3 9","line":1,"visits":1},{"id":9,"text":"9 lt 0 2 6 10","line":1,"visits":1},{"id":10,"text":"10 br 0 11 13","line":1,"visits":1},{"id":11,"text":"11 mov 0 6 12","line":1,"visits":1},{"id":12,"text":"12 jump 14","line":1,"visits":1},{"id":13,"text":"13 mov 0 2 14","line":1,"visits":0},{"id":14,"text":"14 add 3 0 4 15","line":1,"visits":1},{"id":15,"text":"15 lt 0 2 3 16","line":1,"visits":1},{"id":16,"text":"16 br 0 17 19","line":1,"visits":1},{"id":17,"text":"17 mov 0 3 18","line":1,"visits":0},{"id":18,"text":"18 jump 20","line":1,"visits":0},{"id":19,"text":"19 mov 0 2 20","line":1,"visits":1},{"id":20,"text":"20 add 3 0 1 21","line":1,"visits":1},{"id":21,"text":"21 lt 0 2 3 22","line":1,"visits":1},{"id":22,"text":"22 br 0 23 25","line":1,"visits":1},{"id":23,"text":"23 mov 0 3 24","line":1,"visits":1},{"id":24,"text":"24 jump 26","line":1,"visits":1},{"id":25,"text":"25 mov 0 2 26","line":1,"visits":0},{"id":26,"text":"26 add 1 0 5 27","line":1,"visits":1},{"id":27,"text":"27 lt 0 2 1 28","line":1,"visits":1},{"id":28,"text":"28 br 0 29 31","line":1,"visits":1},{"id":29,"text":"29 mov 0 1 30","line":1,"visits":1},{"id":30,"text":"30 jump 32","line":1,"visits":1},{"id":31,"text":"31 mov 0 2 32","line":1,"visits":0},{"id":32,"text":"32 out 0 33","line":2,"visits":1},{"id":33,"text":"33 halt","line":2,"visits":1}]},{"id":"polynomial","title":"多项式求值","summary":"每次乘 x 再加下一个系数，计算 2x³ − 3x + 1。","source":"x = input()\n推进(当前值, 系数) = 当前值 * x + 系数\nout fold(推进, 0, [2, 0, -3, 1])\n","output":"46\n","inputs":["3"],"steps":13,"before":18,"bytes":86,"nodes":[{"id":0,"text":"0 input 0 1","line":1,"visits":1},{"id":1,"text":"1 const 1 0 2","line":3,"visits":1},{"id":2,"text":"2 const 2 2 3","line":3,"visits":1},{"id":3,"text":"3 const 3 3 4","line":3,"visits":1},{"id":4,"text":"4 sub 4 1 3 5","line":3,"visits":1},{"id":5,"text":"5 const 1 1 6","line":3,"visits":1},{"id":6,"text":"6 mul 3 2 0 7","line":2,"visits":1},{"id":7,"text":"7 mul 2 3 0 8","line":2,"visits":1},{"id":8,"text":"8 add 3 2 4 9","line":2,"visits":1},{"id":9,"text":"9 mul 2 3 0 10","line":2,"visits":1},{"id":10,"text":"10 add 0 2 1 11","line":2,"visits":1},{"id":11,"text":"11 out 0 12","line":3,"visits":1},{"id":12,"text":"12 halt","line":3,"visits":1}]},{"id":"guard","title":"条件与除零保护","summary":"除数为零时返回备用值。除法节点虽然存在，本次没有执行。","source":"# 当除数为零时，只计算备用值。\n整除(a, b, 备用值) = a // b if b != 0 else 备用值\nout 整除(17, 0, -1)\n","output":"-1\n","inputs":[],"steps":10,"before":12,"bytes":82,"nodes":[{"id":0,"text":"0 const 0 17 1","line":3,"visits":1},{"id":1,"text":"1 const 1 0 2","line":3,"visits":1},{"id":2,"text":"2 const 2 1 3","line":3,"visits":1},{"id":3,"text":"3 sub 3 1 2 4","line":3,"visits":1},{"id":4,"text":"4 eq 2 1 1 5","line":2,"visits":1},{"id":5,"text":"5 not 4 2 6","line":2,"visits":1},{"id":6,"text":"6 br 4 7 10","line":2,"visits":1},{"id":7,"text":"7 div 2 0 1 8","line":2,"visits":0},{"id":8,"text":"8 mov 0 2 9","line":2,"visits":0},{"id":9,"text":"9 jump 11","line":2,"visits":0},{"id":10,"text":"10 mov 0 3 11","line":2,"visits":1},{"id":11,"text":"11 out 0 12","line":3,"visits":1},{"id":12,"text":"12 halt","line":3,"visits":1}]},{"id":"shared","title":"一次计算，多处使用","summary":"读取宽和高，输出面积与双倍面积。相同乘法只需计算一次。","source":"面积(宽, 高) = 宽 * 高\n宽 = input()\n高 = input()\n\nout 面积(宽, 高)\nout 2 * 面积(宽, 高)\n","output":"21\n42\n","inputs":["3","7"],"steps":8,"before":9,"bytes":55,"nodes":[{"id":0,"text":"0 input 0 1","line":2,"visits":1},{"id":1,"text":"1 input 1 2","line":3,"visits":1},{"id":2,"text":"2 mul 2 0 1 3","line":1,"visits":1},{"id":3,"text":"3 out 2 4","line":5,"visits":1},{"id":4,"text":"4 const 0 2 5","line":6,"visits":1},{"id":5,"text":"5 mul 1 0 2 6","line":6,"visits":1},{"id":6,"text":"6 out 1 7","line":6,"visits":1},{"id":7,"text":"7 halt","line":6,"visits":1}]},{"id":"linear","title":"线性变换与偏移","summary":"矩阵乘向量，再加一个同形向量。每个输出对应一行的计算。","source":"线性变换(W, x, 偏移) = W @ x + 偏移\n\nW = [[1, 2], [-1, 3]]\nout 线性变换(W, [2, 4], [1, -2])\n","output":"11\n8\n","inputs":[],"steps":17,"before":23,"bytes":109,"nodes":[{"id":0,"text":"0 const 0 1 1","line":3,"visits":1},{"id":1,"text":"1 const 1 2 2","line":3,"visits":1},{"id":2,"text":"2 const 2 0 3","line":3,"visits":1},{"id":3,"text":"3 sub 3 2 0 4","line":3,"visits":1},{"id":4,"text":"4 const 4 3 5","line":3,"visits":1},{"id":5,"text":"5 const 5 4 6","line":4,"visits":1},{"id":6,"text":"6 sub 6 2 1 7","line":4,"visits":1},{"id":7,"text":"7 mul 2 1 5 8","line":1,"visits":1},{"id":8,"text":"8 add 7 1 2 9","line":1,"visits":1},{"id":9,"text":"9 mul 2 3 1 10","line":1,"visits":1},{"id":10,"text":"10 mul 1 4 5 11","line":1,"visits":1},{"id":11,"text":"11 add 3 2 1 12","line":1,"visits":1},{"id":12,"text":"12 add 1 7 0 13","line":1,"visits":1},{"id":13,"text":"13 add 0 3 6 14","line":1,"visits":1},{"id":14,"text":"14 out 1 15","line":4,"visits":1},{"id":15,"text":"15 out 0 16","line":4,"visits":1},{"id":16,"text":"16 halt","line":4,"visits":1}]},{"id":"pairs","title":"向量两两点积","summary":"先交换行列，再相乘。转置只重排引用，无须搬运数值。","source":"# 每行是一个向量，结果的第 i 行第 j 列是两行的点积。\n两两点积(X) = X @ transpose(X)\nout 两两点积([[1, 2], [3, 4]])\n","output":"5\n11\n11\n25\n","inputs":[],"steps":16,"before":21,"bytes":100,"nodes":[{"id":0,"text":"0 const 0 1 1","line":3,"visits":1},{"id":1,"text":"1 const 1 2 2","line":3,"visits":1},{"id":2,"text":"2 const 2 3 3","line":3,"visits":1},{"id":3,"text":"3 const 3 4 4","line":3,"visits":1},{"id":4,"text":"4 mul 4 1 1 5","line":2,"visits":1},{"id":5,"text":"5 add 5 0 4 6","line":2,"visits":1},{"id":6,"text":"6 mul 0 1 3 7","line":2,"visits":1},{"id":7,"text":"7 add 1 2 0 8","line":2,"visits":1},{"id":8,"text":"8 mul 0 2 2 9","line":2,"visits":1},{"id":9,"text":"9 mul 2 3 3 10","line":2,"visits":1},{"id":10,"text":"10 add 3 0 2 11","line":2,"visits":1},{"id":11,"text":"11 out 5 12","line":3,"visits":1},{"id":12,"text":"12 out 1 13","line":3,"visits":1},{"id":13,"text":"13 out 1 14","line":3,"visits":1},{"id":14,"text":"14 out 3 15","line":3,"visits":1},{"id":15,"text":"15 halt","line":3,"visits":1}]},{"id":"branch","title":"选择较大值","summary":"用 max 直接表达选择较大值的意图。","source":"out max(-7, 4)\n","output":"4\n","inputs":[],"steps":10,"before":10,"bytes":71,"nodes":[{"id":0,"text":"0 const 0 7 1","line":1,"visits":1},{"id":1,"text":"1 const 1 0 2","line":1,"visits":1},{"id":2,"text":"2 sub 2 1 0 3","line":1,"visits":1},{"id":3,"text":"3 const 0 4 4","line":1,"visits":1},{"id":4,"text":"4 lt 1 2 0 5","line":1,"visits":1},{"id":5,"text":"5 br 1 6 8","line":1,"visits":1},{"id":6,"text":"6 mov 1 0 7","line":1,"visits":1},{"id":7,"text":"7 jump 9","line":1,"visits":1},{"id":8,"text":"8 mov 1 2 9","line":1,"visits":0},{"id":9,"text":"9 out 1 10","line":1,"visits":1},{"id":10,"text":"10 halt","line":1,"visits":1}]},{"id":"array","title":"向量求和","summary":"正数、负数统一逐项求和，不需要地址和下标。","source":"out sum([3, -2, 7, 11, 4])\n","output":"23\n","inputs":[],"steps":13,"before":13,"bytes":86,"nodes":[{"id":0,"text":"0 const 0 3 1","line":1,"visits":1},{"id":1,"text":"1 const 1 2 2","line":1,"visits":1},{"id":2,"text":"2 const 2 0 3","line":1,"visits":1},{"id":3,"text":"3 sub 3 2 1 4","line":1,"visits":1},{"id":4,"text":"4 const 1 7 5","line":1,"visits":1},{"id":5,"text":"5 const 2 11 6","line":1,"visits":1},{"id":6,"text":"6 const 4 4 7","line":1,"visits":1},{"id":7,"text":"7 add 5 0 3 8","line":1,"visits":1},{"id":8,"text":"8 add 0 5 1 9","line":1,"visits":1},{"id":9,"text":"9 add 1 0 2 10","line":1,"visits":1},{"id":10,"text":"10 add 0 1 4 11","line":1,"visits":1},{"id":11,"text":"11 out 0 12","line":1,"visits":1},{"id":12,"text":"12 halt","line":1,"visits":1}]},{"id":"add","title":"读取两个输入","summary":"两个 input() 从左到右各读取一次，不能因写法相同而合并。","source":"out input() + input()\n","output":"42\n","inputs":["17","25"],"steps":5,"before":5,"bytes":40,"nodes":[{"id":0,"text":"0 input 0 1","line":1,"visits":1},{"id":1,"text":"1 input 1 2","line":1,"visits":1},{"id":2,"text":"2 add 2 0 1 3","line":1,"visits":1},{"id":3,"text":"3 out 2 4","line":1,"visits":1},{"id":4,"text":"4 halt","line":1,"visits":1}]},{"id":"even","title":"偶数之和","summary":"逐个判断 1 到 10 的整数，偶数累加自身，奇数贡献零。","source":"偶数(x) = x % 2 == 0\nout sum(i if 偶数(i) else 0 for i in 1..10)\n","output":"30\n","inputs":[],"steps":112,"before":117,"bytes":118,"nodes":[{"id":0,"text":"0 const 0 1 1","line":2,"visits":1},{"id":1,"text":"1 const 1 10 2","line":2,"visits":1},{"id":2,"text":"2 const 2 0 3","line":2,"visits":1},{"id":3,"text":"3 mov 3 0 4","line":2,"visits":1},{"id":4,"text":"4 lt 0 1 3 5","line":2,"visits":1},{"id":5,"text":"5 br 0 18 6","line":2,"visits":1},{"id":6,"text":"6 const 0 2 7","line":1,"visits":10},{"id":7,"text":"7 mod 4 3 0 8","line":1,"visits":10},{"id":8,"text":"8 const 0 0 9","line":1,"visits":10},{"id":9,"text":"9 eq 5 4 0 10","line":1,"visits":10},{"id":10,"text":"10 br 5 11 13","line":2,"visits":10},{"id":11,"text":"11 mov 4 3 12","line":2,"visits":5},{"id":12,"text":"12 jump 14","line":2,"visits":5},{"id":13,"text":"13 mov 4 0 14","line":2,"visits":5},{"id":14,"text":"14 add 2 2 4 15","line":2,"visits":10},{"id":15,"text":"15 lt 0 3 1 16","line":2,"visits":10},{"id":16,"text":"16 br 0 17 18","line":2,"visits":10},{"id":17,"text":"17 inc 3 6","line":2,"visits":9},{"id":18,"text":"18 out 2 19","line":2,"visits":1},{"id":19,"text":"19 halt","line":2,"visits":1}]},{"id":"nested","title":"嵌套求和","summary":"先定义三角数，再把前五个三角数相加。","source":"三角数(n) = sum(1..n)\nout sum(三角数(i) for i in 1..5)\n","output":"35\n","inputs":[],"steps":102,"before":107,"bytes":120,"nodes":[{"id":0,"text":"0 const 0 1 1","line":2,"visits":1},{"id":1,"text":"1 const 1 5 2","line":2,"visits":1},{"id":2,"text":"2 const 2 0 3","line":2,"visits":1},{"id":3,"text":"3 mov 3 0 4","line":2,"visits":1},{"id":4,"text":"4 lt 4 1 3 5","line":2,"visits":1},{"id":5,"text":"5 br 4 18 6","line":2,"visits":1},{"id":6,"text":"6 const 4 0 7","line":1,"visits":5},{"id":7,"text":"7 mov 5 0 8","line":1,"visits":5},{"id":8,"text":"8 lt 6 3 5 9","line":1,"visits":5},{"id":9,"text":"9 br 6 14 10","line":1,"visits":5},{"id":10,"text":"10 add 4 4 5 11","line":1,"visits":15},{"id":11,"text":"11 lt 6 5 3 12","line":1,"visits":15},{"id":12,"text":"12 br 6 13 14","line":1,"visits":15},{"id":13,"text":"13 inc 5 10","line":1,"visits":10},{"id":14,"text":"14 add 2 2 4 15","line":2,"visits":5},{"id":15,"text":"15 lt 4 3 1 16","line":2,"visits":5},{"id":16,"text":"16 br 4 17 18","line":2,"visits":5},{"id":17,"text":"17 inc 3 6","line":2,"visits":4},{"id":18,"text":"18 out 2 19","line":2,"visits":1},{"id":19,"text":"19 halt","line":2,"visits":1}]},{"id":"affine","title":"仿射函数","summary":"输入乘 7 后加 3。乘法优先于加法。","source":"out input() * 7 + 3\n","output":"31\n","inputs":["4"],"steps":7,"before":7,"bytes":52,"nodes":[{"id":0,"text":"0 input 0 1","line":1,"visits":1},{"id":1,"text":"1 const 1 7 2","line":1,"visits":1},{"id":2,"text":"2 mul 2 0 1 3","line":1,"visits":1},{"id":3,"text":"3 const 0 3 4","line":1,"visits":1},{"id":4,"text":"4 add 1 2 0 5","line":1,"visits":1},{"id":5,"text":"5 out 1 6","line":1,"visits":1},{"id":6,"text":"6 halt","line":1,"visits":1}]},{"id":"series","title":"前 n 项和加三","summary":"求和区间按输入确定，空区间的和为 0。","source":"out sum(1..input()) + 3\n","output":"24\n","inputs":["6"],"steps":33,"before":33,"bytes":88,"nodes":[{"id":0,"text":"0 const 0 1 1","line":1,"visits":1},{"id":1,"text":"1 input 1 2","line":1,"visits":1},{"id":2,"text":"2 const 2 0 3","line":1,"visits":1},{"id":3,"text":"3 mov 3 0 4","line":1,"visits":1},{"id":4,"text":"4 lt 0 1 3 5","line":1,"visits":1},{"id":5,"text":"5 br 0 10 6","line":1,"visits":1},{"id":6,"text":"6 add 2 2 3 7","line":1,"visits":6},{"id":7,"text":"7 lt 0 3 1 8","line":1,"visits":6},{"id":8,"text":"8 br 0 9 10","line":1,"visits":6},{"id":9,"text":"9 inc 3 6","line":1,"visits":5},{"id":10,"text":"10 const 0 3 11","line":1,"visits":1},{"id":11,"text":"11 add 1 2 0 12","line":1,"visits":1},{"id":12,"text":"12 out 1 13","line":1,"visits":1},{"id":13,"text":"13 halt","line":1,"visits":1}]}];
+const $ = id => document.getElementById(id);
+const prompts = {
+  halt: "停止执行。", inc: "r0 加 1，转到 #1。", dec: "r0 为零时转到 #1，正数时减 1 并转到 #2，负数报错。",
+  jump: "转到 #0。", br: "r0 非零时转到 #1，否则转到 #2。", const: "把常量 $1 写入 r0，转到 #2。",
+  mov: "把 r1 的值写入 r0，转到 #2。", input: "读取一个整数到 r0，转到 #1。",
+  out: "输出 r0 的值并换行，转到 #1。", byte: "输出 r0 中的一个字节，转到 #1。",
+  add: "r0 ← r1 + r2，转到 #3。", sub: "r0 ← r1 − r2，转到 #3。", mul: "r0 ← r1 × r2，转到 #3。",
+  div: "r0 ← r1 ÷ r2 向下取整，转到 #3。", mod: "r0 ← r1 对 r2 取余，转到 #3。",
+  eq: "r1 等于 r2 时 r0 取 1，否则取 0，转到 #3。", lt: "r1 小于 r2 时 r0 取 1，否则取 0，转到 #3。",
+  and: "r0 ← r1 与 r2 的按位与，转到 #3。", or: "r0 ← r1 与 r2 的按位或，转到 #3。",
+  xor: "r0 ← r1 与 r2 的按位异或，转到 #3。", not: "r1 为零时 r0 取 1，否则取 0，转到 #2。",
+  load: "r0 ← 内存[r1]，转到 #2。", store: "内存[r0] ← r1，转到 #2。",
+  call: "调用 #0，返回到 #1。", ret: "从栈中取出返回节点，转到该节点。",
+  stage: "从地址 r0 读取 r1 个单元，暂存节点，转到 #2。", publish: "发布暂存节点，转到 r0 指定的节点。",
+  inspect: "将 r1 指定的节点复制到地址 r2，长度写入 r0，转到 #3。"
+};
+function span(text, cls = "") {
+  const element = document.createElement("span");
+  element.className = cls;
+  element.textContent = String(text);
+  return element;
+}
+function describe(node) {
+  const fields = node.text.trim().split(/\s+/);
+  if (fields[0] === String(node.id)) fields.shift();
+  const [op, ...args] = fields;
+  const pattern = Object.prototype.hasOwnProperty.call(prompts, op) ? prompts[op] : fields.join(" ");
+  const meaning = pattern.replace(/([r#$])(\d)/g, (_, prefix, n) => (prefix === "$" ? "" : prefix) + args[n]);
+  return {op, args, meaning};
+}
+function highlight(text) {
+  const result = span("", "content");
+    const parts = text.split(/(#.*$|[\p{L}_][\p{L}\p{M}\p{N}_]*|\d+|\.\.|\/\/|\|>|[+\-*@%<>=!{}:.]+)/u);
+  for (const part of parts) {
+    if (!part) continue;
+    const cls = part.startsWith("#") ? "comment" :
+      /^(out|if|else|and|or|not|for|in)$/.test(part) ? "keyword" :
+        /^\d+$/.test(part) ? "literal" : /^[+\-*@%<>=!./|{}:]+$/.test(part) ? "symbol" : "";
+    result.append(span(part, cls));
+  }
+  return result;
+}
+let example, index, selected, active, filtered;
+let lines, rows, byLine;
+const hint = $("hint").textContent;
+const pressed = (button, on) => button.setAttribute("aria-pressed", String(on));
+function reveal(box, el) {
+  if (!el) return;
+  const rect = el.getBoundingClientRect(), outer = box.getBoundingClientRect();
+  if (rect.top < outer.top || rect.bottom > outer.bottom)
+    box.scrollTop += rect.top - outer.top - Math.max(0, (outer.height - rect.height) / 2);
+}
+function showSelection() {
+  pressed($("only"), filtered);
+  pressed($("all"), !filtered);
+  lines.forEach((button, i) => pressed(button, selected === i + 1));
+  rows.forEach((button, i) => {
+    button.hidden = filtered && example.nodes[i].line !== selected;
+    pressed(button, active === i);
+  });
+  const matches = byLine.get(selected) || [];
+  const node = example.nodes[active];
+  $("none").hidden = !filtered || matches.length > 0;
+  $("anchor").textContent = "第 " + selected + " 行 · " + matches.length + " 个节点" +
+    (node ? "　/　当前 #" + node.id : "");
+  $("annotation").textContent = node ? describe(node).meaning : "可以点选另一行，或在全部节点中反查源码。";
+  reveal($("source"), lines[selected - 1]);
+  reveal($("nodes"), rows[active]);
+}
+function pickLine(line) {
+  selected = line;
+  active = (byLine.get(line) || [])[0] ?? -1;
+  filtered = true;
+  $("nodes").scrollTop = 0;
+  showSelection();
+}
+function pickNode(i) {
+  active = i;
+  selected = example.nodes[i].line;
+  showSelection();
+  if (lines[selected - 1] && window.matchMedia("(max-width: 920px)").matches)
+    lines[selected - 1].scrollIntoView({block:"nearest"});
+}
+function load(i) {
+  if (i < 0 || i >= cases.length) return;
+  example = cases[i];
+  index = i;
+  $("examples").selectedIndex = i;
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === cases.length - 1;
+  $("title").textContent = example.title;
+  $("summary").textContent = example.summary;
+  $("count").textContent = example.nodes.length;
+  $("steps").textContent = example.steps;
+  $("comparison").hidden = !(example.before > example.steps);
+  $("comparison").textContent = example.before > example.steps
+    ? "相同输出　优化前 " + example.before + " 步　→　优化后 " + example.steps + " 步　减少 "
+      + ((example.before - example.steps) * 100 / example.before).toFixed(1) + "% 的逻辑步骤"
+    : "";
+  $("bytes").textContent = example.bytes;
+  $("input").textContent = example.inputs.length ? example.inputs.join("  ") : "无外部输入";
+  $("output").textContent = example.output === "" ? "（无输出）" : example.output;
+  $("hint").textContent = hint;
+  $("manual").hidden = true;
+  $("manual").value = "";
+  byLine = new Map();
+  rows = example.nodes.map((node, i) => {
+    if (!byLine.has(node.line)) byLine.set(node.line, []);
+    byLine.get(node.line).push(i);
+    const button = document.createElement("button");
+    const {op, args, meaning} = describe(node);
+    const instr = span("", "instruction");
+    instr.append(span(op,"op"), span(" " + args.join(" ")));
+    button.append(span("#" + node.id), instr, span(node.line), span(node.visits));
+    button.title = meaning;
+    button.onclick = () => pickNode(i);
+    button.setAttribute("aria-label", "节点 " + node.id + "，第 " + node.line + " 行，执行 " + node.visits + " 次。" + meaning);
+    return button;
+  });
+  const source = example.source.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/\n$/, "").split("\n");
+  lines = source.map((text, i) => {
+    const line = i + 1;
+    const count = (byLine.get(line) || []).length;
+    const button = document.createElement("button");
+    button.append(span(line,"line-no"), highlight(text), span(count ? count + " 节点" : "", "count"));
+    button.setAttribute("aria-label", "第 " + line + " 行，" + text + "，" + count + " 个节点");
+    button.onclick = () => pickLine(line);
+    return button;
+  });
+  $("source").replaceChildren(...lines);
+  $("nodes").replaceChildren(...rows);
+  $("source").scrollTop = 0;
+  $("output").scrollTop = 0;
+  const out = source.findIndex((line, i) => /^\s*out\b/.test(line) && byLine.has(i + 1));
+  pickLine(out >= 0 ? out + 1 : (example.nodes[0]?.line || 1));
+}
+$("only").onclick = () => { filtered = true; showSelection(); };
+$("all").onclick = () => { filtered = false; showSelection(); };
+$("prev").onclick = () => load(index - 1);
+$("next").onclick = () => load(index + 1);
+$("examples").onchange = () => load($("examples").selectedIndex);
+$("copy").onclick = async () => {
+  const original = example;
+  try {
+    await navigator.clipboard.writeText(original.source);
+    if (example === original) {
+      $("hint").textContent = "已复制源码，保留原始格式与注释。";
+      $("manual").hidden = true;
+    }
+  } catch {
+    if (example !== original) return;
+    $("hint").textContent = "浏览器未能自动复制。已选中下方源码，请手动复制。";
+    $("manual").hidden = false;
+    $("manual").value = original.source;
+    $("manual").select();
+  }
+};
+cases.forEach((item, i) => {
+  const opt = document.createElement("option");
+  opt.textContent = String(i + 1).padStart(2,"0") + "　" + item.title;
+  $("examples").append(opt);
+});
+load(0);
+</script>
+</body>
+</html>

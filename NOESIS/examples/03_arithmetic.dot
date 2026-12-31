@@ -1,0 +1,25 @@
+digraph NOESIS {
+  node [shape=box, fontname="Consolas"];
+  entry [shape=point]; entry -> n0;
+  n0 [label="0   CONST  r0   17"];
+  n0 -> n1 [label=""];
+  n1 [label="1   CONST  r1   5"];
+  n1 -> n2 [label=""];
+  n2 [label="2   ADD  r2   r0   r1"];
+  n2 -> n3 [label=""];
+  n3 [label="3   OUT  r2"];
+  n3 -> n4 [label=""];
+  n4 [label="4   SUB  r2   r0   r1"];
+  n4 -> n5 [label=""];
+  n5 [label="5   OUT  r2"];
+  n5 -> n6 [label=""];
+  n6 [label="6   MUL  r2   r0   r1"];
+  n6 -> n7 [label=""];
+  n7 [label="7   OUT  r2"];
+  n7 -> n8 [label=""];
+  n8 [label="8   DIV  r2   r0   r1"];
+  n8 -> n9 [label=""];
+  n9 [label="9   OUT  r2"];
+  n9 -> n10 [label=""];
+  n10 [label="10   HALT  "];
+}

@@ -1,0 +1,3 @@
+n = input()
+step(x, i) = x * (n + i) // i
+out fold(step, 1, 1..n)

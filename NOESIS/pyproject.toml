@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noesis-nsb"
+version = "0.2.0"
+license = {text = "MIT"}
+description = "NOESIS readable compiler, binary graph tools and NVM reference implementation"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+nsrun = "noesis.cli:run"
+nsasm = "noesis.cli:assemble"
+nsdump = "noesis.cli:dump"
+nsgraph = "noesis.cli:graph"
+nsdebug = "noesis.cli:debug"
+nsverify = "noesis.cli:verify"
+
+[tool.setuptools]
+packages = ["noesis"]
+
+[tool.setuptools.package-data]
+noesis = ["isa.tsv"]

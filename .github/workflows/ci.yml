@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: NOESIS
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows
+          - os: ubuntu-latest
+            label: Linux portability
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Select stable Rust
+        run: rustup default stable
+      - name: Build the native tools and SDK
+        run: cargo build --locked --release --lib --bins
+      - name: Test Rust including native linking
+        run: cargo test --locked --release -- --include-ignored
+      - name: Test the Python reference implementation and compare engines
+        run: python -m unittest -v
+      - name: Check trace playback
+        run: node tests/replay.cjs
+      - name: Check the example galleries
+        run: node tests/semantics.cjs

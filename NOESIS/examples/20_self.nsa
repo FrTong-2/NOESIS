@@ -1,0 +1,67 @@
+# NOESIS 子集解释器 · 在图内解释另一张图
+@ 0
+# r40 = guest pc, r41 = descriptor address. Guest registers occupy cells 0..255.
+0 const 41 1000 1
+1 const 42 1001 2
+2 const 43 1002 3
+3 const 44 1003 4
+4 const 45 1004 5
+5 const 46 1005 6
+6 const 50 5 7
+7 const 51 8 8
+8 const 52 10 9
+9 const 53 12 10
+10 const 40 999 11
+11 inc 40 12
+# fetch:
+12 inspect 47 40 41 13
+13 load 48 42 14
+14 br 48 15 43
+# decode:
+15 load 60 43 16
+16 load 61 44 17
+17 eq 49 48 50 18
+18 br 49 19 22
+# constant:
+19 store 60 61 20
+20 load 40 45 21
+21 jump 12
+# check_out:
+22 eq 49 48 51 23
+23 br 49 24 28
+# emit:
+24 load 62 60 25
+25 out 62 26
+26 mov 40 61 27
+27 jump 12
+# binary:
+28 load 62 61 29
+29 load 63 45 30
+30 load 64 63 31
+31 eq 49 48 52 32
+32 br 49 33 35
+# plus:
+33 add 65 62 64 34
+34 jump 38
+# check_mul:
+35 eq 49 48 53 36
+36 br 49 37 41
+# times:
+37 mul 65 62 64 38
+# save:
+38 store 60 65 39
+39 load 40 46 40
+40 jump 12
+# unsupported:
+41 const 66 -1 42
+42 out 66 43
+# done:
+43 halt
+# Guest subgraph. No static control edge from the interpreter.
+1000 const 0 5 1001
+1001 const 1 2 1002
+1002 add 2 0 1 1003
+1003 const 3 6 1004
+1004 mul 4 2 3 1005
+1005 out 4 1006
+1006 halt

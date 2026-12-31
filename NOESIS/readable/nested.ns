@@ -1,0 +1,2 @@
+三角数(n) = sum(1..n)
+out sum(三角数(i) for i in 1..5)

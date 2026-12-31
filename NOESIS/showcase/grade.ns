@@ -1,0 +1,5 @@
+weighted(scores, weights) = (scores @ weights) // sum(weights)
+honors(score) = score >= 90
+
+grade = [80, 90, 100] |> weighted([2, 3, 5])
+out {score: grade, honors: honors(grade)}

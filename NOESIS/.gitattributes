@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.nsb binary
+*.nst binary
+*.wasm binary
+*.nsd binary
+*.nsp binary
+*.ns -text

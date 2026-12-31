@@ -1,0 +1,6 @@
+coefficients = [2, 0, -3, 1]
+curve(x) = poly(coefficients, x)
+
+point = diff(curve, input())
+out point.value
+out point.slope

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 476" width="592" height="476">
+<title>02_add</title>
+<style>text{font:14px Consolas,monospace;fill:#152f44}.tag{font-size:12px;fill:#607788}.main{font-weight:bold}.port{font-size:12px;fill:#904401;paint-order:stroke;stroke:#f6f8fa;stroke-width:4px}</style>
+<defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#496b81"/></marker></defs>
+<rect width="100%" height="100%" fill="#f6f8fa"/>
+<text x="86" y="34" class="main">02_add</text>
+<text x="86" y="59" class="tag">NSB 1.0    /    5 NODES    /    ENTRY 0</text>
+<g fill="none" stroke="#496b81" stroke-width="1.7" marker-end="url(#end)">
+<path d="M296 138 v26"/>
+<path d="M296 208 v26"/>
+<path d="M296 278 v26"/>
+<path d="M296 348 v26"/>
+</g>
+<g id="n0"><title>0 INPUT  r0 | (1,)</title>
+<rect x="86" y="94" width="420" height="44" rx="8" fill="#d1f5ea" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="121">0</text>
+<text class="main" x="185" y="121">INPUT  r0</text>
+<text class="tag" x="492" y="121" text-anchor="end">×1</text>
+</g>
+<g id="n1"><title>1 INPUT  r1 | (2,)</title>
+<rect x="86" y="164" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="191">1</text>
+<text class="main" x="185" y="191">INPUT  r1</text>
+<text class="tag" x="492" y="191" text-anchor="end">×1</text>
+</g>
+<g id="n2"><title>2 ADD  r2   r0   r1 | (3,)</title>
+<rect x="86" y="234" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="261">2</text>
+<text class="main" x="185" y="261">ADD  r2   r0   r1</text>
+<text class="tag" x="492" y="261" text-anchor="end">×1</text>
+</g>
+<g id="n3"><title>3 OUT  r2 | (4,)</title>
+<rect x="86" y="304" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="331">3</text>
+<text class="main" x="185" y="331">OUT  r2</text>
+<text class="tag" x="492" y="331" text-anchor="end">×1</text>
+</g>
+<g id="n4"><title>4 HALT   | ()</title>
+<rect x="86" y="374" width="420" height="44" rx="8" fill="#ffe9d3" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="401">4</text>
+<text class="main" x="185" y="401">HALT  </text>
+<text class="tag" x="492" y="401" text-anchor="end">×1</text>
+</g>
+</svg>

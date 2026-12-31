@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 756" width="664" height="756">
+<title>15_bigint</title>
+<style>text{font:14px Consolas,monospace;fill:#152f44}.tag{font-size:12px;fill:#607788}.main{font-weight:bold}.port{font-size:12px;fill:#904401;paint-order:stroke;stroke:#f6f8fa;stroke-width:4px}</style>
+<defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#496b81"/></marker></defs>
+<rect width="100%" height="100%" fill="#f6f8fa"/>
+<text x="110" y="34" class="main">15_bigint</text>
+<text x="110" y="59" class="tag">NSB 1.0    /    9 NODES    /    ENTRY 0</text>
+<g fill="none" stroke="#496b81" stroke-width="1.7" marker-end="url(#end)">
+<path d="M320 138 v26"/>
+<path d="M320 208 v26"/>
+<path d="M320 278 v26"/>
+<path d="M320 418 v26"/>
+<path d="M320 558 v26"/>
+<path d="M320 628 v26"/>
+<path stroke="#cf792d" d="M530 336 H598 V384 H530"/>
+<path stroke="#496b81" d="M110 466 H42 V314 H110"/>
+<path stroke="#496b81" d="M530 326 H622 V524 H530"/>
+</g>
+<text class="port" x="538" y="340">&gt;0</text>
+<text class="port" x="538" y="330">=0</text>
+<g id="n0"><title>0 CONST  r0   1 | (1,)</title>
+<rect x="110" y="94" width="420" height="44" rx="8" fill="#d1f5ea" stroke="#b3c8d5"/>
+<text class="tag" x="122" y="121">0</text>
+<text class="main" x="209" y="121">CONST  r0   1</text>
+<text class="tag" x="516" y="121" text-anchor="end">×1</text>
+</g>
+<g id="n1"><title>1 CONST  r1   2 | (2,)</title>
+<rect x="110" y="164" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="122" y="191">1</text>
+<text class="main" x="209" y="191">CONST  r1   2</text>
+<text class="tag" x="516" y="191" text-anchor="end">×1</text>
+</g>
+<g id="n2"><title>2 CONST  r2   256 | (3,)</title>
+<rect x="110" y="234" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="122" y="261">2</text>
+<text class="main" x="209" y="261">CONST  r2   256</text>
+<text class="tag" x="516" y="261" text-anchor="end">×1</text>
+</g>
+<g id="n3"><title>3 DEC  r2 | (6, 4)</title>
+<rect x="110" y="304" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="122" y="331">3</text>
+<text class="main" x="209" y="331">DEC  r2</text>
+<text class="tag" x="516" y="331" text-anchor="end">×257</text>
+</g>
+<g id="n4"><title>4 MUL  r0   r0   r1 | (5,)</title>
+<rect x="110" y="374" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="122" y="401">4</text>
+<text class="main" x="209" y="401">MUL  r0   r0   r1</text>
+<text class="tag" x="516" y="401" text-anchor="end">×256</text>
+</g>
+<g id="n5"><title>5 JUMP   | (3,)</title>
+<rect x="110" y="444" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="122" y="471">5</text>
+<text class="main" x="209" y="471">JUMP  </text>
+<text class="tag" x="516" y="471" text-anchor="end">×256</text>
+</g>
+<g id="n6"><title>6 INC  r0 | (7,)</title>
+<rect x="110" y="514" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="122" y="541">6</text>
+<text class="main" x="209" y="541">INC  r0</text>
+<text class="tag" x="516" y="541" text-anchor="end">×1</text>
+</g>
+<g id="n7"><title>7 OUT  r0 | (8,)</title>
+<rect x="110" y="584" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="122" y="611">7</text>
+<text class="main" x="209" y="611">OUT  r0</text>
+<text class="tag" x="516" y="611" text-anchor="end">×1</text>
+</g>
+<g id="n8"><title>8 HALT   | ()</title>
+<rect x="110" y="654" width="420" height="44" rx="8" fill="#ffe9d3" stroke="#b3c8d5"/>
+<text class="tag" x="122" y="681">8</text>
+<text class="main" x="209" y="681">HALT  </text>
+<text class="tag" x="516" y="681" text-anchor="end">×1</text>
+</g>
+</svg>

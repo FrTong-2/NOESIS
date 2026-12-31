@@ -1,0 +1,4 @@
+advance(s, i) = {current: s.next, next: s.current + s.next}
+fib(n) = fold(advance, {current: 0, next: 1}, 1..n).current
+
+out fib(input())

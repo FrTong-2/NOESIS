@@ -1,0 +1,8 @@
+# 倒数循环
+@ 0
+0 const 0 5 1
+# loop:
+1 out 0 2
+2 dec 0 3 1
+# end:
+3 halt

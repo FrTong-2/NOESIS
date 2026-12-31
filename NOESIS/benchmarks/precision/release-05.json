@@ -1,0 +1,221 @@
+{
+  "started_utc": "2026-12-31T11:16:32.312222+00:00",
+  "compiler": "NOESIS 0.5.0",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "system": "Windows-10-10.0.19045-SP0",
+  "processor": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+  "sha256": {
+    "nsc": "7483a1bbadd96adee70922ecaf4df78761b3a6f2859908527d9cfd1402b10d9f",
+    "nsbatch": "5f613c9a63b12d1122a34c58aa832ae5cd03710b4f3a80e425b0388edd77f68e",
+    "nsrun": "48d283f8f7b6a0a52fb06fdf20409153218e0c0ec0d54b655af3db45f3330926",
+    "previous": "f40159ed14ac0577f3dc64deb565f4ed0ecb68ec4da5414275c9204b7b783c31",
+    "compare.py": "2cda8037c552c57ce2bde1be353aeb72c146fc85f49a9e1e990359ea80556b1c",
+    "recheck.py": "709c48fecc4a5836d4606067eb9700851c270523b70dc7c66b2e8a8df94a6830",
+    "run.py": "ffb2375cc6df26e2380a2083303c0e92537747d6c15283ea6d712519669f2c63",
+    "sustained.py": "7c773e63eb50ab6957e47210edeeb679d15c19d0f77d48998f9f516e39c3e89f",
+    "__init__.py": "f02a2f1c987c362ac758ed70f11e4327af8b206ea7abaf237ffc338ca9823613"
+  },
+  "seed": 9142,
+  "rounds": 6,
+  "warmups": 1,
+  "timing": "Per process with decimal I/O, no compilation. Rotate Python -S, optional previous nsbatch, current nsbatch. Compare all bytes.",
+  "cases": {
+    "signed_mul": {
+      "copies": 8,
+      "rows": 16384,
+      "input_bytes": 15285760,
+      "output_bytes": 15253304,
+      "input_sha256": "1975f0f2a8db66768511b444cb741734078632e7f62903d1f6717c1198e20a8e",
+      "output_sha256": "de69bb0d8e40ef10f058469d246ddd4e92d3100a527c87ebf7a929a2566c93a0",
+      "median_ms": {
+        "python": 397.18025,
+        "previous": 410.8185,
+        "nsbatch": 134.91045
+      },
+      "samples_ns": {
+        "python": [
+          397222000,
+          397138500,
+          397064800,
+          401186700,
+          392857200,
+          397395100
+        ],
+        "previous": [
+          410452400,
+          405231900,
+          411184600,
+          429269700,
+          409383900,
+          411689800
+        ],
+        "nsbatch": [
+          136014600,
+          135228200,
+          131307200,
+          134592700,
+          129728300,
+          136405100
+        ]
+      },
+      "graph_sha256": "78eb5487e7f07e963c084e70cdcaada1f1123fe1185a54517374b664b8becfeb",
+      "source_sha256": "311e0cafb500f452203868809d7a5b99bd922734e9a35f19e720a755b3e76d03"
+    },
+    "signed_div": {
+      "copies": 8,
+      "rows": 16384,
+      "input_bytes": 18288448,
+      "output_bytes": 11954760,
+      "input_sha256": "08ab3a63564d4fa6511d565aa735bd7ce32d1918fe675a1f3196c95f9c4ecf27",
+      "output_sha256": "e1ee873f6c41d12c3ef0d40899c923103c8b3938deb5e22b69b742c992a3b29c",
+      "median_ms": {
+        "python": 362.5312,
+        "previous": 370.13855,
+        "nsbatch": 143.09845
+      },
+      "samples_ns": {
+        "python": [
+          360934800,
+          362648300,
+          364624900,
+          360433900,
+          365504700,
+          362414100
+        ],
+        "previous": [
+          366780500,
+          370315500,
+          370277300,
+          369999800,
+          369076600,
+          373727700
+        ],
+        "nsbatch": [
+          145559600,
+          143751400,
+          145588300,
+          142445500,
+          141046300,
+          141865300
+        ]
+      },
+      "graph_sha256": "174ec4bc05a15e83996b93d7e0c62c32e1eec7dc4de8103e621c5e6079fb3d95",
+      "source_sha256": "df46b530b202a0048861c507a7eb6e9659d413a3319f4e6c4c3f1104cf090ba8"
+    }
+  },
+  "sums": {
+    "squares": {
+      "source_sha256": "41ad9b9cbbc5f276b05bac3bc2a34f857c348fba0fd925f65b56059affec11e7",
+      "rows": [
+        {
+          "n": -1,
+          "value": "0",
+          "steps": 9,
+          "plain_steps": 8
+        },
+        {
+          "n": 0,
+          "value": "0",
+          "steps": 9,
+          "plain_steps": 8
+        },
+        {
+          "n": 1,
+          "value": "1",
+          "steps": 12,
+          "plain_steps": 12
+        },
+        {
+          "n": 2,
+          "value": "5",
+          "steps": 27,
+          "plain_steps": 17
+        },
+        {
+          "n": 1000,
+          "value": "333833500",
+          "steps": 27,
+          "plain_steps": 5007
+        },
+        {
+          "n": 50000,
+          "value": "41667916675000",
+          "steps": 27,
+          "plain_steps": 250007
+        },
+        {
+          "n": 100000,
+          "value": "333338333350000",
+          "steps": 27,
+          "plain_steps": 500007
+        },
+        {
+          "n": 1000000000,
+          "value": "333333333833333333500000000",
+          "steps": 27
+        },
+        {
+          "n": 1000000000000000000000000000000,
+          "value": "333333333333333333333333333333833333333333333333333333333333500000000000000000000000000000",
+          "steps": 27
+        }
+      ]
+    },
+    "polynomial": {
+      "source_sha256": "0dc71510b27b32bf027cc8c9df42730f1c1fdd33a2f607ff73a2885ae9cbcd29",
+      "rows": [
+        {
+          "n": -1,
+          "value": "0",
+          "steps": 9,
+          "plain_steps": 8
+        },
+        {
+          "n": 0,
+          "value": "0",
+          "steps": 9,
+          "plain_steps": 8
+        },
+        {
+          "n": 1,
+          "value": "6",
+          "steps": 19,
+          "plain_steps": 20
+        },
+        {
+          "n": 2,
+          "value": "30",
+          "steps": 34,
+          "plain_steps": 33
+        },
+        {
+          "n": 1000,
+          "value": "251502751500",
+          "steps": 34,
+          "plain_steps": 13007
+        },
+        {
+          "n": 50000,
+          "value": "1562687506875075000",
+          "steps": 34,
+          "plain_steps": 650007
+        },
+        {
+          "n": 100000,
+          "value": "25001500027500150000",
+          "steps": 34
+        },
+        {
+          "n": 1000000000,
+          "value": "250000001500000002750000001500000000",
+          "steps": 34
+        },
+        {
+          "n": 1000000000000000000000000000000,
+          "value": "250000000000000000000000000001500000000000000000000000000002750000000000000000000000000001500000000000000000000000000000",
+          "steps": 34
+        }
+      ]
+    }
+  }
+}

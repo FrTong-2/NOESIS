@@ -1,0 +1,7 @@
+post(s, delta) = {
+    balance: s.balance + delta,
+    lowest: min(s.lowest, s.balance + delta)
+}
+
+changes = [15, -40, 8, 25]
+out fold(post, {balance: 20, lowest: 20}, changes)

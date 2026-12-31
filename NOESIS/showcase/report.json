@@ -1,0 +1,324 @@
+{
+  "slope": {
+    "title": "函数值与斜率",
+    "inputs": [
+      5
+    ],
+    "expected": [
+      14,
+      6
+    ],
+    "source_bytes": 52,
+    "nsb_bytes": 90,
+    "nsp_bytes": 158,
+    "unoptimized_steps": 21,
+    "steps": 14,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 5,
+    "nodes": 14,
+    "builds": 0
+  },
+  "curve": {
+    "title": "多项式曲线",
+    "inputs": [
+      3
+    ],
+    "expected": [
+      46,
+      51
+    ],
+    "source_bytes": 124,
+    "nsb_bytes": 108,
+    "nsp_bytes": 217,
+    "unoptimized_steps": 30,
+    "steps": 17,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 6,
+    "nodes": 17,
+    "builds": 0
+  },
+  "invariant": {
+    "title": "循环中的不变量",
+    "inputs": [
+      3,
+      7,
+      100
+    ],
+    "expected": [
+      121200
+    ],
+    "source_bytes": 90,
+    "nsb_bytes": 108,
+    "nsp_bytes": 184,
+    "unoptimized_steps": 809,
+    "steps": 512,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 7,
+    "nodes": 18,
+    "builds": 0
+  },
+  "transform": {
+    "title": "连续线性变换",
+    "inputs": [],
+    "expected": [
+      51,
+      4
+    ],
+    "source_bytes": 69,
+    "nsb_bytes": 86,
+    "nsp_bytes": 161,
+    "unoptimized_steps": 63,
+    "steps": 13,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 5,
+    "nodes": 13,
+    "builds": 0
+  },
+  "volume": {
+    "title": "体积与对角线之和",
+    "inputs": [],
+    "expected": [
+      16,
+      9
+    ],
+    "source_bytes": 115,
+    "nsb_bytes": 121,
+    "nsp_bytes": 223,
+    "unoptimized_steps": 32,
+    "steps": 17,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 5,
+    "nodes": 20,
+    "builds": 0
+  },
+  "residual": {
+    "title": "误差平方和",
+    "inputs": [],
+    "expected": [
+      14,
+      14
+    ],
+    "source_bytes": 85,
+    "nsb_bytes": 121,
+    "nsp_bytes": 194,
+    "unoptimized_steps": 28,
+    "steps": 19,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 6,
+    "nodes": 19,
+    "builds": 0
+  },
+  "growth": {
+    "title": "精确整数幂",
+    "inputs": [
+      2
+    ],
+    "expected": [
+      "115792089237316195423570985008687907853269984665640564039457584007913129639937"
+    ],
+    "source_bytes": 50,
+    "nsb_bytes": 89,
+    "nsp_bytes": 148,
+    "unoptimized_steps": 13,
+    "steps": 13,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 79,
+    "nodes": 13,
+    "builds": 0
+  },
+  "squares": {
+    "title": "平方和",
+    "inputs": [
+      5
+    ],
+    "expected": [
+      55
+    ],
+    "source_bytes": 82,
+    "nsb_bytes": 192,
+    "nsp_bytes": 251,
+    "unoptimized_steps": 32,
+    "steps": 27,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 33,
+    "builds": 0
+  },
+  "polynomial": {
+    "title": "多项式求和",
+    "inputs": [
+      1000
+    ],
+    "expected": [
+      "251502751500"
+    ],
+    "source_bytes": 68,
+    "nsb_bytes": 232,
+    "nsp_bytes": 276,
+    "unoptimized_steps": 13007,
+    "steps": 34,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 13,
+    "nodes": 40,
+    "builds": 0
+  },
+  "fib": {
+    "title": "相邻两项的递推",
+    "inputs": [
+      25
+    ],
+    "expected": [
+      75025
+    ],
+    "source_bytes": 138,
+    "nsb_bytes": 97,
+    "nsp_bytes": 206,
+    "unoptimized_steps": 160,
+    "steps": 159,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 6,
+    "nodes": 16,
+    "builds": 0
+  },
+  "stats": {
+    "title": "一次遍历，三个统计量",
+    "inputs": [
+      5
+    ],
+    "expected": [
+      5,
+      15,
+      55
+    ],
+    "source_bytes": 182,
+    "nsb_bytes": 133,
+    "nsp_bytes": 257,
+    "unoptimized_steps": 69,
+    "steps": 62,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 8,
+    "nodes": 23,
+    "builds": 0
+  },
+  "pipeline": {
+    "title": "筛选后计算积分",
+    "inputs": [
+      8
+    ],
+    "expected": [
+      100
+    ],
+    "source_bytes": 102,
+    "nsb_bytes": 153,
+    "nsp_bytes": 242,
+    "unoptimized_steps": 103,
+    "steps": 99,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 4,
+    "nodes": 27,
+    "builds": 0
+  },
+  "short_circuit": {
+    "title": "提前结束判断",
+    "inputs": [],
+    "expected": [
+      1,
+      0
+    ],
+    "source_bytes": 101,
+    "nsb_bytes": 282,
+    "nsp_bytes": 321,
+    "unoptimized_steps": 42,
+    "steps": 38,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 4,
+    "nodes": 51,
+    "builds": 0
+  },
+  "count": {
+    "title": "计数且不重复",
+    "inputs": [
+      30
+    ],
+    "expected": [
+      14
+    ],
+    "source_bytes": 83,
+    "nsb_bytes": 154,
+    "nsp_bytes": 225,
+    "unoptimized_steps": 507,
+    "steps": 477,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 27,
+    "builds": 0
+  },
+  "grade": {
+    "title": "加权成绩",
+    "inputs": [],
+    "expected": [
+      93,
+      1
+    ],
+    "source_bytes": 179,
+    "nsb_bytes": 122,
+    "nsp_bytes": 260,
+    "unoptimized_steps": 20,
+    "steps": 19,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 5,
+    "nodes": 19,
+    "builds": 0
+  },
+  "ledger": {
+    "title": "余额与历史最低值",
+    "inputs": [],
+    "expected": [
+      28,
+      -5
+    ],
+    "source_bytes": 177,
+    "nsb_bytes": 186,
+    "nsp_bytes": 308,
+    "unoptimized_steps": 34,
+    "steps": 29,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 6,
+    "nodes": 34,
+    "builds": 0
+  },
+  "model": {
+    "title": "带偏置的线性变换",
+    "inputs": [],
+    "expected": [
+      12,
+      -3
+    ],
+    "source_bytes": 140,
+    "nsb_bytes": 97,
+    "nsp_bytes": 215,
+    "unoptimized_steps": 21,
+    "steps": 15,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 6,
+    "nodes": 15,
+    "builds": 0
+  }
+}

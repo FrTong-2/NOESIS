@@ -1,0 +1,4 @@
+prices = [input(), input(), input()]
+counts = [input(), input(), input()]
+total = prices @ counts
+out total - 20 if total >= 100 else total

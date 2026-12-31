@@ -1,0 +1,3 @@
+growth(base) = base**256 + 1
+
+out growth(input())

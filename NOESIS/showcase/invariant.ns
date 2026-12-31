@@ -1,0 +1,5 @@
+scale = input()
+rate = input()
+n = input()
+
+out sum((scale * rate + 3) * i for i in 1..n)

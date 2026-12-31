@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 2856" width="592" height="2856">
+<title>18_builder</title>
+<style>text{font:14px Consolas,monospace;fill:#152f44}.tag{font-size:12px;fill:#607788}.main{font-weight:bold}.port{font-size:12px;fill:#904401;paint-order:stroke;stroke:#f6f8fa;stroke-width:4px}</style>
+<defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#496b81"/></marker></defs>
+<rect width="100%" height="100%" fill="#f6f8fa"/>
+<text x="86" y="34" class="main">18_builder</text>
+<text x="86" y="59" class="tag">NSB 1.0    /    39 NODES    /    ENTRY 0</text>
+<g fill="none" stroke="#496b81" stroke-width="1.7" marker-end="url(#end)">
+<path d="M296 138 v26"/>
+<path d="M296 208 v26"/>
+<path d="M296 278 v26"/>
+<path d="M296 348 v26"/>
+<path d="M296 418 v26"/>
+<path d="M296 488 v26"/>
+<path d="M296 558 v26"/>
+<path d="M296 628 v26"/>
+<path d="M296 698 v26"/>
+<path d="M296 768 v26"/>
+<path d="M296 838 v26"/>
+<path d="M296 908 v26"/>
+<path d="M296 978 v26"/>
+<path d="M296 1048 v26"/>
+<path d="M296 1118 v26"/>
+<path d="M296 1188 v26"/>
+<path d="M296 1258 v26"/>
+<path d="M296 1328 v26"/>
+<path d="M296 1398 v26"/>
+<path d="M296 1468 v26"/>
+<path d="M296 1538 v26"/>
+<path d="M296 1608 v26"/>
+<path d="M296 1678 v26"/>
+<path d="M296 1748 v26"/>
+<path d="M296 1818 v26"/>
+<path d="M296 1888 v26"/>
+<path d="M296 1958 v26"/>
+<path d="M296 2028 v26"/>
+<path d="M296 2098 v26"/>
+<path d="M296 2168 v26"/>
+<path d="M296 2238 v26"/>
+<path d="M296 2308 v26"/>
+<path d="M296 2378 v26"/>
+<path d="M296 2448 v26"/>
+<path d="M296 2518 v26"/>
+<path d="M296 2588 v26"/>
+<path d="M296 2658 v26"/>
+<path d="M296 2728 v26"/>
+</g>
+<g id="n0"><title>0 CONST  r0   1 | (1,)</title>
+<rect x="86" y="94" width="420" height="44" rx="8" fill="#d1f5ea" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="121">0</text>
+<text class="main" x="185" y="121">CONST  r0   1</text>
+<text class="tag" x="492" y="121" text-anchor="end">×1</text>
+</g>
+<g id="n1"><title>1 CONST  r5   0 | (2,)</title>
+<rect x="86" y="164" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="191">1</text>
+<text class="main" x="185" y="191">CONST  r5   0</text>
+<text class="tag" x="492" y="191" text-anchor="end">×1</text>
+</g>
+<g id="n2"><title>2 INSPECT  r2   r0   r5 | (3,)</title>
+<rect x="86" y="234" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="261">2</text>
+<text class="main" x="185" y="261">INSPECT  r2   r0   r5</text>
+<text class="tag" x="492" y="261" text-anchor="end">×1</text>
+</g>
+<g id="n3"><title>3 CONST  r3   100 | (4,)</title>
+<rect x="86" y="304" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="331">3</text>
+<text class="main" x="185" y="331">CONST  r3   100</text>
+<text class="tag" x="492" y="331" text-anchor="end">×1</text>
+</g>
+<g id="n4"><title>4 STORE  r5   r3 | (5,)</title>
+<rect x="86" y="374" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="401">4</text>
+<text class="main" x="185" y="401">STORE  r5   r3</text>
+<text class="tag" x="492" y="401" text-anchor="end">×1</text>
+</g>
+<g id="n5"><title>5 CONST  r4   3 | (6,)</title>
+<rect x="86" y="444" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="471">5</text>
+<text class="main" x="185" y="471">CONST  r4   3</text>
+<text class="tag" x="492" y="471" text-anchor="end">×1</text>
+</g>
+<g id="n6"><title>6 CONST  r6   6 | (7,)</title>
+<rect x="86" y="514" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="541">6</text>
+<text class="main" x="185" y="541">CONST  r6   6</text>
+<text class="tag" x="492" y="541" text-anchor="end">×1</text>
+</g>
+<g id="n7"><title>7 CONST  r7   7 | (8,)</title>
+<rect x="86" y="584" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="611">7</text>
+<text class="main" x="185" y="611">CONST  r7   7</text>
+<text class="tag" x="492" y="611" text-anchor="end">×1</text>
+</g>
+<g id="n8"><title>8 MUL  r8   r6   r7 | (9,)</title>
+<rect x="86" y="654" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="681">8</text>
+<text class="main" x="185" y="681">MUL  r8   r6   r7</text>
+<text class="tag" x="492" y="681" text-anchor="end">×1</text>
+</g>
+<g id="n9"><title>9 STORE  r4   r8 | (10,)</title>
+<rect x="86" y="724" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="751">9</text>
+<text class="main" x="185" y="751">STORE  r4   r8</text>
+<text class="tag" x="492" y="751" text-anchor="end">×1</text>
+</g>
+<g id="n10"><title>10 INC  r4 | (11,)</title>
+<rect x="86" y="794" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="821">10</text>
+<text class="main" x="185" y="821">INC  r4</text>
+<text class="tag" x="492" y="821" text-anchor="end">×1</text>
+</g>
+<g id="n11"><title>11 CONST  r9   101 | (12,)</title>
+<rect x="86" y="864" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="891">11</text>
+<text class="main" x="185" y="891">CONST  r9   101</text>
+<text class="tag" x="492" y="891" text-anchor="end">×1</text>
+</g>
+<g id="n12"><title>12 STORE  r4   r9 | (13,)</title>
+<rect x="86" y="934" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="961">12</text>
+<text class="main" x="185" y="961">STORE  r4   r9</text>
+<text class="tag" x="492" y="961" text-anchor="end">×1</text>
+</g>
+<g id="n13"><title>13 STAGE  r5   r2 | (14,)</title>
+<rect x="86" y="1004" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1031">13</text>
+<text class="main" x="185" y="1031">STAGE  r5   r2</text>
+<text class="tag" x="492" y="1031" text-anchor="end">×1</text>
+</g>
+<g id="n14"><title>14 CONST  r240   10 | (15,)</title>
+<rect x="86" y="1074" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1101">14</text>
+<text class="main" x="185" y="1101">CONST  r240   10</text>
+<text class="tag" x="492" y="1101" text-anchor="end">×1</text>
+</g>
+<g id="n15"><title>15 CONST  r241   101 | (16,)</title>
+<rect x="86" y="1144" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1171">15</text>
+<text class="main" x="185" y="1171">CONST  r241   101</text>
+<text class="tag" x="492" y="1171" text-anchor="end">×1</text>
+</g>
+<g id="n16"><title>16 STORE  r240   r241 | (17,)</title>
+<rect x="86" y="1214" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1241">16</text>
+<text class="main" x="185" y="1241">STORE  r240   r241</text>
+<text class="tag" x="492" y="1241" text-anchor="end">×1</text>
+</g>
+<g id="n17"><title>17 INC  r240 | (18,)</title>
+<rect x="86" y="1284" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1311">17</text>
+<text class="main" x="185" y="1311">INC  r240</text>
+<text class="tag" x="492" y="1311" text-anchor="end">×1</text>
+</g>
+<g id="n18"><title>18 CONST  r241   8 | (19,)</title>
+<rect x="86" y="1354" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1381">18</text>
+<text class="main" x="185" y="1381">CONST  r241   8</text>
+<text class="tag" x="492" y="1381" text-anchor="end">×1</text>
+</g>
+<g id="n19"><title>19 STORE  r240   r241 | (20,)</title>
+<rect x="86" y="1424" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1451">19</text>
+<text class="main" x="185" y="1451">STORE  r240   r241</text>
+<text class="tag" x="492" y="1451" text-anchor="end">×1</text>
+</g>
+<g id="n20"><title>20 INC  r240 | (21,)</title>
+<rect x="86" y="1494" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1521">20</text>
+<text class="main" x="185" y="1521">INC  r240</text>
+<text class="tag" x="492" y="1521" text-anchor="end">×1</text>
+</g>
+<g id="n21"><title>21 CONST  r241   5 | (22,)</title>
+<rect x="86" y="1564" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1591">21</text>
+<text class="main" x="185" y="1591">CONST  r241   5</text>
+<text class="tag" x="492" y="1591" text-anchor="end">×1</text>
+</g>
+<g id="n22"><title>22 STORE  r240   r241 | (23,)</title>
+<rect x="86" y="1634" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1661">22</text>
+<text class="main" x="185" y="1661">STORE  r240   r241</text>
+<text class="tag" x="492" y="1661" text-anchor="end">×1</text>
+</g>
+<g id="n23"><title>23 INC  r240 | (24,)</title>
+<rect x="86" y="1704" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1731">23</text>
+<text class="main" x="185" y="1731">INC  r240</text>
+<text class="tag" x="492" y="1731" text-anchor="end">×1</text>
+</g>
+<g id="n24"><title>24 CONST  r241   102 | (25,)</title>
+<rect x="86" y="1774" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1801">24</text>
+<text class="main" x="185" y="1801">CONST  r241   102</text>
+<text class="tag" x="492" y="1801" text-anchor="end">×1</text>
+</g>
+<g id="n25"><title>25 STORE  r240   r241 | (26,)</title>
+<rect x="86" y="1844" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1871">25</text>
+<text class="main" x="185" y="1871">STORE  r240   r241</text>
+<text class="tag" x="492" y="1871" text-anchor="end">×1</text>
+</g>
+<g id="n26"><title>26 INC  r240 | (27,)</title>
+<rect x="86" y="1914" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="1941">26</text>
+<text class="main" x="185" y="1941">INC  r240</text>
+<text class="tag" x="492" y="1941" text-anchor="end">×1</text>
+</g>
+<g id="n27"><title>27 CONST  r241   102 | (28,)</title>
+<rect x="86" y="1984" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2011">27</text>
+<text class="main" x="185" y="2011">CONST  r241   102</text>
+<text class="tag" x="492" y="2011" text-anchor="end">×1</text>
+</g>
+<g id="n28"><title>28 STORE  r240   r241 | (29,)</title>
+<rect x="86" y="2054" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2081">28</text>
+<text class="main" x="185" y="2081">STORE  r240   r241</text>
+<text class="tag" x="492" y="2081" text-anchor="end">×1</text>
+</g>
+<g id="n29"><title>29 INC  r240 | (30,)</title>
+<rect x="86" y="2124" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2151">29</text>
+<text class="main" x="185" y="2151">INC  r240</text>
+<text class="tag" x="492" y="2151" text-anchor="end">×1</text>
+</g>
+<g id="n30"><title>30 CONST  r241   0 | (31,)</title>
+<rect x="86" y="2194" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2221">30</text>
+<text class="main" x="185" y="2221">CONST  r241   0</text>
+<text class="tag" x="492" y="2221" text-anchor="end">×1</text>
+</g>
+<g id="n31"><title>31 STORE  r240   r241 | (32,)</title>
+<rect x="86" y="2264" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2291">31</text>
+<text class="main" x="185" y="2291">STORE  r240   r241</text>
+<text class="tag" x="492" y="2291" text-anchor="end">×1</text>
+</g>
+<g id="n32"><title>32 CONST  r10   10 | (33,)</title>
+<rect x="86" y="2334" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2361">32</text>
+<text class="main" x="185" y="2361">CONST  r10   10</text>
+<text class="tag" x="492" y="2361" text-anchor="end">×1</text>
+</g>
+<g id="n33"><title>33 CONST  r11   4 | (34,)</title>
+<rect x="86" y="2404" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2431">33</text>
+<text class="main" x="185" y="2431">CONST  r11   4</text>
+<text class="tag" x="492" y="2431" text-anchor="end">×1</text>
+</g>
+<g id="n34"><title>34 STAGE  r10   r11 | (35,)</title>
+<rect x="86" y="2474" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2501">34</text>
+<text class="main" x="185" y="2501">STAGE  r10   r11</text>
+<text class="tag" x="492" y="2501" text-anchor="end">×1</text>
+</g>
+<g id="n35"><title>35 CONST  r10   14 | (36,)</title>
+<rect x="86" y="2544" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2571">35</text>
+<text class="main" x="185" y="2571">CONST  r10   14</text>
+<text class="tag" x="492" y="2571" text-anchor="end">×1</text>
+</g>
+<g id="n36"><title>36 CONST  r11   2 | (37,)</title>
+<rect x="86" y="2614" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2641">36</text>
+<text class="main" x="185" y="2641">CONST  r11   2</text>
+<text class="tag" x="492" y="2641" text-anchor="end">×1</text>
+</g>
+<g id="n37"><title>37 STAGE  r10   r11 | (38,)</title>
+<rect x="86" y="2684" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2711">37</text>
+<text class="main" x="185" y="2711">STAGE  r10   r11</text>
+<text class="tag" x="492" y="2711" text-anchor="end">×1</text>
+</g>
+<g id="n38"><title>38 PUBLISH  r3 | ()</title>
+<rect x="86" y="2754" width="420" height="44" rx="8" fill="#fff" stroke="#b3c8d5"/>
+<text class="tag" x="98" y="2781">38</text>
+<text class="main" x="185" y="2781">PUBLISH  r3</text>
+<text class="tag" x="492" y="2781" text-anchor="end">×1</text>
+</g>
+</svg>

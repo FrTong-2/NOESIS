@@ -1,0 +1,3 @@
+A = [input(), input(), input(), input()]
+B = [input(), input(), input(), input()]
+out A @ B

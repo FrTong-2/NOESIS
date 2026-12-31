@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>NOESIS · 源码与节点</title>
+<style>
+:root {
+  --bg:#f2f5f7; --panel:#fff; --text:#142f42; --muted:#526778; --line:#d5dfe5;
+  --subtle:#f6f8fa; --teal:#006856; --tint:#e3f6f0; --hover:#edf4f6; --focus:#13789b;
+  --code:#112939; --mono:Consolas,"Cascadia Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg:#0c1922; --panel:#142837; --text:#e7f1f8; --muted:#b0c1ce; --line:#304a5b;
+    --subtle:#102331; --teal:#7ce7c3; --tint:#1d4546; --hover:#1c3648; --focus:#7de3fc;
+    --code:#0e2030;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,"Microsoft YaHei UI","PingFang SC",sans-serif}
+header{background:#102938;color:#f4fbff}
+.wrap{width:min(1440px,94%);margin:0 auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{padding:17px 0}
+.brand,.mark,.picker,.segmented,.facts{display:flex;align-items:center;gap:10px}
+.brand{font-weight:700;letter-spacing:3.5px;font-size:18px}
+.mark{font-size:14px;letter-spacing:0;color:#c9dce6;font-weight:400}
+.mark:before{content:"";height:16px;width:1px;background:#58717f;margin-left:5px}
+header small{color:#c9dce6;font-size:13px}
+main{padding:30px 0 24px}
+button,select{cursor:pointer;color:inherit;font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:7px}
+button:hover:not(:disabled){background:var(--hover)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,pre:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.picker{max-width:100%;gap:6px}
+.picker button,.picker select{padding:6px 12px;height:39px}
+.picker select{min-width:0;max-width:20em}
+.picker button{font-size:18px;line-height:1}
+.facts{flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--muted)}
+.facts b{font:600 16px var(--mono);color:var(--text);margin-right:5px}
+h1,h2,p,pre{margin:0}
+h1{font-size:clamp(23px,2.8vw,34px);line-height:1.35;font-weight:680;letter-spacing:-.02em;overflow-wrap:anywhere}
+h2{font-size:16px;font-weight:650}
+#summary{color:var(--muted);margin:8px 0 22px;overflow-wrap:anywhere}
+.layout{display:grid;gap:20px;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start}
+.left{display:grid;gap:18px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.bar{min-height:61px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.suffix{font:14px var(--mono);color:var(--muted);margin-left:6px}
+.muted{font-size:13px;color:var(--muted)}
+.source{background:var(--code);padding:13px 0;max-height:clamp(240px,40vh,480px);overflow:auto}
+.source button,.nodes button{border:0;border-radius:0;background:none;text-align:left;width:100%;display:grid;align-items:baseline}
+.source button:focus-visible,.nodes button:focus-visible{outline-offset:-3px}
+.source button{grid-template-columns:2.3em minmax(0,1fr) auto;gap:12px;padding:7px 18px 7px 8px;color:#f0f7fa;font:16px/1.7 var(--mono)}
+.source button:hover:not(:disabled){background:#203f51}
+.source button[aria-pressed=true]{background:#144b49;box-shadow:inset 4px 0 #6bf5cf}
+.source button[aria-pressed=true]:hover{background:#1f5856}
+.source button:focus-visible{outline-color:#6bf5cf}
+.line-no,.count{font:13px var(--mono);text-align:right;color:#a6bfcd;user-select:none}
+.count{font:12px system-ui,sans-serif;white-space:nowrap;color:#b3d5db}
+.source .content{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;user-select:text}
+.keyword{color:#8bead1;font-weight:600}
+.literal{color:#ffce91}
+.symbol{color:#93d3ff}
+.comment{color:#acbdc9}
+.source-foot{padding:12px 18px}
+.tool,.segmented button{padding:4px 10px;font-size:13px}
+#manual{margin:12px 0 0;width:100%;height:120px;background:var(--subtle);font:14px var(--mono);color:var(--text)}
+.io{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1.65fr);padding:17px 0}
+.io>div{padding:0 18px;min-width:0}
+.io>div+div{border-left:1px solid var(--line)}
+#comparison{padding:10px 18px;border-bottom:1px solid var(--line);background:var(--subtle);color:var(--teal);font-size:13px}
+pre{font:16px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:185px;overflow:auto;margin-top:8px}
+#output{color:var(--teal);font-size:18px}
+.segmented{padding:3px;background:var(--subtle);border:1px solid var(--line);border-radius:8px;gap:0}
+.segmented button{background:transparent;border:1px solid transparent;color:var(--muted);border-radius:5px}
+.segmented button[aria-pressed=true]{color:var(--teal);background:var(--panel);border-color:var(--line);font-weight:650}
+.detail{padding:13px 18px;min-height:85px;overflow-wrap:anywhere}
+#anchor{color:var(--teal);font-size:13px;font-weight:600}
+#annotation{margin-top:4px}
+.columns,.nodes button{grid-template-columns:4em minmax(0,1fr) 3.1em 4.1em;gap:8px;padding:7px 18px}
+.columns{display:grid;background:var(--subtle);border-block:1px solid var(--line);font-size:13px;color:var(--muted)}
+.columns span:nth-last-child(-n+2),.nodes button span:nth-last-child(-n+2){text-align:right}
+.nodes{max-height:clamp(260px,45vh,560px);overflow:auto;scrollbar-gutter:stable}
+.nodes button{font:14px/1.65 var(--mono);border-bottom:1px solid var(--line)}
+.nodes button[aria-pressed=true]{background:var(--tint);box-shadow:inset 4px 0 var(--teal)}
+.nodes button[aria-pressed=true]:hover{background:var(--tint)}
+.nodes .instruction{white-space:pre-wrap;overflow-wrap:anywhere}
+.op{color:var(--teal);font-weight:700}
+.nodes button span:first-child,.nodes button span:last-child{color:var(--muted)}
+#none{padding:22px 18px}
+.foot{padding:14px 0;line-height:1.9}
+[hidden]{display:none!important}
+@media(max-width:920px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .left{gap:14px}
+  .nodes{max-height:380px}
+  main{padding-top:20px}
+  .source{max-height:310px}
+}
+@media(max-width:580px){
+  header .wrap{padding:12px 0;gap:4px}
+  header small{width:100%}
+  .picker{width:100%}
+  .picker select{flex:1;max-width:none}
+  #summary{margin-bottom:16px}
+  .bar,.detail,.source-foot{padding:11px 12px}
+  .source button{font-size:14px;gap:8px;padding-right:12px}
+  .count{display:none}
+  .columns,.nodes button{padding:8px 10px;grid-template-columns:3.25em minmax(0,1fr) 2.6em 3.9em;gap:5px;font-size:13px}
+  .io>div{padding:0 12px}
+  .facts{gap:3px 13px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand">
+    <svg aria-hidden="true" height="26" width="27" viewBox="0 0 27 26">
+      <path d="M4 22V4L23 22V4" fill="none" stroke="#8ae7d0" stroke-width="2.5"/>
+      <g fill="#8ae7d0"><circle cx="4" cy="4" r="3.5"/><circle cx="23" cy="22" r="3.5"/></g>
+      <g fill="#fff"><circle cx="4" cy="22" r="3.5"/><circle cx="23" cy="4" r="3.5"/></g>
+    </svg>
+    NOESIS <span class="mark">源码与节点</span>
+  </div>
+  <small>离线编译记录 · 此页不运行程序</small>
+</div></header>
+<main class="wrap">
+  <div class="row">
+    <h1 id="title"></h1>
+    <nav class="picker" aria-label="浏览示例">
+      <button id="prev" aria-label="上一个示例">←</button>
+      <select id="examples" aria-label="选择示例"></select>
+      <button id="next" aria-label="下一个示例">→</button>
+    </nav>
+  </div>
+  <p id="summary"></p>
+  <div class="layout">
+    <div class="left">
+      <section class="panel">
+        <div class="bar row">
+          <h2>源程序<span class="suffix">.ns</span></h2>
+          <button class="tool" id="copy">复制源码</button>
+        </div>
+        <div class="source" id="source" aria-label="源码行"></div>
+        <div class="source-foot muted">
+          <p id="hint" aria-live="polite">点选一行，查看编译器为它生成的节点。</p>
+          <textarea id="manual" hidden readonly aria-label="手动复制源码"></textarea>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="bar row"><h2>执行记录</h2><div class="facts">
+          <span><b id="count"></b>个节点</span>
+          <span><b id="steps"></b>步</span>
+          <span><b id="bytes"></b>字节 NSB</span>
+        </div></div>
+          <div id="comparison" hidden></div>
+          <div class="io">
+          <div><div class="muted">输入</div><pre tabindex="0" id="input"></pre></div>
+          <div><div class="muted">实际输出</div><pre tabindex="0" id="output"></pre></div>
+        </div>
+      </section>
+    </div>
+    <section class="panel" id="kernel">
+      <div class="bar row">
+        <h2>内核节点<span class="suffix">NVM</span></h2>
+        <div class="segmented" role="group" aria-label="显示范围">
+          <button id="only">仅选中行</button><button id="all">全部节点</button>
+        </div>
+      </div>
+      <div class="detail" aria-live="polite"><div id="anchor"></div><p id="annotation"></p></div>
+      <div class="columns" aria-hidden="true"><span>节点</span><span>指令与参数</span><span>源行</span><span>执行次数</span></div>
+      <div class="nodes" id="nodes" aria-label="按编号排列的节点"></div>
+      <p class="muted" id="none" hidden>这行没有直接对应的节点。可以切换到全部节点查看程序。</p>
+    </section>
+  </div>
+  <p class="foot muted">点选节点可反查对应的源码行。节点按编号排列，执行时沿跳转目标前进。执行次数为 0 表示本次输入没有走到该节点。</p>
+</main>
+<script>
+"use strict";
+const cases = /*CASES*/;
+const $ = id => document.getElementById(id);
+const prompts = {
+  halt: "停止执行。", inc: "r0 加 1，转到 #1。", dec: "r0 为零时转到 #1，正数时减 1 并转到 #2，负数报错。",
+  jump: "转到 #0。", br: "r0 非零时转到 #1，否则转到 #2。", const: "把常量 $1 写入 r0，转到 #2。",
+  mov: "把 r1 的值写入 r0，转到 #2。", input: "读取一个整数到 r0，转到 #1。",
+  out: "输出 r0 的值并换行，转到 #1。", byte: "输出 r0 中的一个字节，转到 #1。",
+  add: "r0 ← r1 + r2，转到 #3。", sub: "r0 ← r1 − r2，转到 #3。", mul: "r0 ← r1 × r2，转到 #3。",
+  div: "r0 ← r1 ÷ r2 向下取整，转到 #3。", mod: "r0 ← r1 对 r2 取余，转到 #3。",
+  eq: "r1 等于 r2 时 r0 取 1，否则取 0，转到 #3。", lt: "r1 小于 r2 时 r0 取 1，否则取 0，转到 #3。",
+  and: "r0 ← r1 与 r2 的按位与，转到 #3。", or: "r0 ← r1 与 r2 的按位或，转到 #3。",
+  xor: "r0 ← r1 与 r2 的按位异或，转到 #3。", not: "r1 为零时 r0 取 1，否则取 0，转到 #2。",
+  load: "r0 ← 内存[r1]，转到 #2。", store: "内存[r0] ← r1，转到 #2。",
+  call: "调用 #0，返回到 #1。", ret: "从栈中取出返回节点，转到该节点。",
+  stage: "从地址 r0 读取 r1 个单元，暂存节点，转到 #2。", publish: "发布暂存节点，转到 r0 指定的节点。",
+  inspect: "将 r1 指定的节点复制到地址 r2，长度写入 r0，转到 #3。"
+};
+function span(text, cls = "") {
+  const element = document.createElement("span");
+  element.className = cls;
+  element.textContent = String(text);
+  return element;
+}
+function describe(node) {
+  const fields = node.text.trim().split(/\s+/);
+  if (fields[0] === String(node.id)) fields.shift();
+  const [op, ...args] = fields;
+  const pattern = Object.prototype.hasOwnProperty.call(prompts, op) ? prompts[op] : fields.join(" ");
+  const meaning = pattern.replace(/([r#$])(\d)/g, (_, prefix, n) => (prefix === "$" ? "" : prefix) + args[n]);
+  return {op, args, meaning};
+}
+function highlight(text) {
+  const result = span("", "content");
+    const parts = text.split(/(#.*$|[\p{L}_][\p{L}\p{M}\p{N}_]*|\d+|\.\.|\/\/|\|>|[+\-*@%<>=!{}:.]+)/u);
+  for (const part of parts) {
+    if (!part) continue;
+    const cls = part.startsWith("#") ? "comment" :
+      /^(out|if|else|and|or|not|for|in)$/.test(part) ? "keyword" :
+        /^\d+$/.test(part) ? "literal" : /^[+\-*@%<>=!./|{}:]+$/.test(part) ? "symbol" : "";
+    result.append(span(part, cls));
+  }
+  return result;
+}
+let example, index, selected, active, filtered;
+let lines, rows, byLine;
+const hint = $("hint").textContent;
+const pressed = (button, on) => button.setAttribute("aria-pressed", String(on));
+function reveal(box, el) {
+  if (!el) return;
+  const rect = el.getBoundingClientRect(), outer = box.getBoundingClientRect();
+  if (rect.top < outer.top || rect.bottom > outer.bottom)
+    box.scrollTop += rect.top - outer.top - Math.max(0, (outer.height - rect.height) / 2);
+}
+function showSelection() {
+  pressed($("only"), filtered);
+  pressed($("all"), !filtered);
+  lines.forEach((button, i) => pressed(button, selected === i + 1));
+  rows.forEach((button, i) => {
+    button.hidden = filtered && example.nodes[i].line !== selected;
+    pressed(button, active === i);
+  });
+  const matches = byLine.get(selected) || [];
+  const node = example.nodes[active];
+  $("none").hidden = !filtered || matches.length > 0;
+  $("anchor").textContent = "第 " + selected + " 行 · " + matches.length + " 个节点" +
+    (node ? "　/　当前 #" + node.id : "");
+  $("annotation").textContent = node ? describe(node).meaning : "可以点选另一行，或在全部节点中反查源码。";
+  reveal($("source"), lines[selected - 1]);
+  reveal($("nodes"), rows[active]);
+}
+function pickLine(line) {
+  selected = line;
+  active = (byLine.get(line) || [])[0] ?? -1;
+  filtered = true;
+  $("nodes").scrollTop = 0;
+  showSelection();
+}
+function pickNode(i) {
+  active = i;
+  selected = example.nodes[i].line;
+  showSelection();
+  if (lines[selected - 1] && window.matchMedia("(max-width: 920px)").matches)
+    lines[selected - 1].scrollIntoView({block:"nearest"});
+}
+function load(i) {
+  if (i < 0 || i >= cases.length) return;
+  example = cases[i];
+  index = i;
+  $("examples").selectedIndex = i;
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === cases.length - 1;
+  $("title").textContent = example.title;
+  $("summary").textContent = example.summary;
+  $("count").textContent = example.nodes.length;
+  $("steps").textContent = example.steps;
+  $("comparison").hidden = !(example.before > example.steps);
+  $("comparison").textContent = example.before > example.steps
+    ? "相同输出　优化前 " + example.before + " 步　→　优化后 " + example.steps + " 步　减少 "
+      + ((example.before - example.steps) * 100 / example.before).toFixed(1) + "% 的逻辑步骤"
+    : "";
+  $("bytes").textContent = example.bytes;
+  $("input").textContent = example.inputs.length ? example.inputs.join("  ") : "无外部输入";
+  $("output").textContent = example.output === "" ? "（无输出）" : example.output;
+  $("hint").textContent = hint;
+  $("manual").hidden = true;
+  $("manual").value = "";
+  byLine = new Map();
+  rows = example.nodes.map((node, i) => {
+    if (!byLine.has(node.line)) byLine.set(node.line, []);
+    byLine.get(node.line).push(i);
+    const button = document.createElement("button");
+    const {op, args, meaning} = describe(node);
+    const instr = span("", "instruction");
+    instr.append(span(op,"op"), span(" " + args.join(" ")));
+    button.append(span("#" + node.id), instr, span(node.line), span(node.visits));
+    button.title = meaning;
+    button.onclick = () => pickNode(i);
+    button.setAttribute("aria-label", "节点 " + node.id + "，第 " + node.line + " 行，执行 " + node.visits + " 次。" + meaning);
+    return button;
+  });
+  const source = example.source.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/\n$/, "").split("\n");
+  lines = source.map((text, i) => {
+    const line = i + 1;
+    const count = (byLine.get(line) || []).length;
+    const button = document.createElement("button");
+    button.append(span(line,"line-no"), highlight(text), span(count ? count + " 节点" : "", "count"));
+    button.setAttribute("aria-label", "第 " + line + " 行，" + text + "，" + count + " 个节点");
+    button.onclick = () => pickLine(line);
+    return button;
+  });
+  $("source").replaceChildren(...lines);
+  $("nodes").replaceChildren(...rows);
+  $("source").scrollTop = 0;
+  $("output").scrollTop = 0;
+  const out = source.findIndex((line, i) => /^\s*out\b/.test(line) && byLine.has(i + 1));
+  pickLine(out >= 0 ? out + 1 : (example.nodes[0]?.line || 1));
+}
+$("only").onclick = () => { filtered = true; showSelection(); };
+$("all").onclick = () => { filtered = false; showSelection(); };
+$("prev").onclick = () => load(index - 1);
+$("next").onclick = () => load(index + 1);
+$("examples").onchange = () => load($("examples").selectedIndex);
+$("copy").onclick = async () => {
+  const original = example;
+  try {
+    await navigator.clipboard.writeText(original.source);
+    if (example === original) {
+      $("hint").textContent = "已复制源码，保留原始格式与注释。";
+      $("manual").hidden = true;
+    }
+  } catch {
+    if (example !== original) return;
+    $("hint").textContent = "浏览器未能自动复制。已选中下方源码，请手动复制。";
+    $("manual").hidden = false;
+    $("manual").value = original.source;
+    $("manual").select();
+  }
+};
+cases.forEach((item, i) => {
+  const opt = document.createElement("option");
+  opt.textContent = String(i + 1).padStart(2,"0") + "　" + item.title;
+  $("examples").append(opt);
+});
+load(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+divisors = [4, 2, 0]
+
+out any(12 // d >= 6 for d in divisors)
+out all(12 // d < 6 for d in divisors)

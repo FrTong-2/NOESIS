@@ -1,0 +1,675 @@
+{
+  "matrix": {
+    "title": "矩阵乘法",
+    "source_bytes": 69,
+    "nsb_bytes": 206,
+    "nsp_bytes": 250,
+    "unoptimized_steps": 37,
+    "steps": 35,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 14,
+    "nodes": 35,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      58,
+      64,
+      139,
+      154
+    ],
+    "output": "58\n64\n139\n154\n",
+    "outputs": [
+      [
+        3,
+        [
+          2,
+          2
+        ],
+        [
+          30,
+          31,
+          32,
+          33
+        ]
+      ]
+    ],
+    "register_peak": 14,
+    "shared": 0,
+    "simplified": 2,
+    "rust_checked": true
+  },
+  "order": {
+    "title": "订单满减",
+    "source_bytes": 175,
+    "nsb_bytes": 126,
+    "nsp_bytes": 278,
+    "unoptimized_steps": 21,
+    "steps": 20,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 21,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      87
+    ],
+    "output": "87\n",
+    "outputs": [
+      [
+        6,
+        [],
+        [
+          19
+        ]
+      ]
+    ],
+    "register_peak": 6,
+    "shared": 0,
+    "simplified": 1,
+    "rust_checked": true
+  },
+  "distance": {
+    "title": "两点距离的平方",
+    "source_bytes": 92,
+    "nsb_bytes": 76,
+    "nsp_bytes": 169,
+    "unoptimized_steps": 11,
+    "steps": 11,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 11,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      25
+    ],
+    "output": "25\n",
+    "outputs": [
+      [
+        4,
+        [],
+        [
+          9
+        ]
+      ]
+    ],
+    "register_peak": 5,
+    "shared": 0,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "factorial": {
+    "title": "阶乘",
+    "source_bytes": 19,
+    "nsb_bytes": 78,
+    "nsp_bytes": 117,
+    "unoptimized_steps": 47,
+    "steps": 47,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 8,
+    "nodes": 12,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      3628800
+    ],
+    "output": "3628800\n",
+    "outputs": [
+      [
+        1,
+        [],
+        [
+          10
+        ]
+      ]
+    ],
+    "register_peak": 4,
+    "shared": 0,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "energy": {
+    "title": "前 n 项平方和",
+    "source_bytes": 86,
+    "nsb_bytes": 83,
+    "nsp_bytes": 176,
+    "unoptimized_steps": 32,
+    "steps": 32,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 13,
+    "builds": 0,
+    "inputs": [
+      5
+    ],
+    "expected": [
+      55
+    ],
+    "output": "55\n",
+    "outputs": [
+      [
+        4,
+        [],
+        [
+          11
+        ]
+      ]
+    ],
+    "register_peak": 4,
+    "shared": 0,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "fibonacci": {
+    "title": "斐波那契",
+    "source_bytes": 136,
+    "nsb_bytes": 97,
+    "nsp_bytes": 219,
+    "unoptimized_steps": 70,
+    "steps": 69,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 16,
+    "builds": 0,
+    "inputs": [
+      10
+    ],
+    "expected": [
+      55
+    ],
+    "output": "55\n",
+    "outputs": [
+      [
+        4,
+        [],
+        [
+          14
+        ]
+      ]
+    ],
+    "register_peak": 5,
+    "shared": 1,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "identity": {
+    "title": "单位矩阵",
+    "source_bytes": 76,
+    "nsb_bytes": 48,
+    "nsp_bytes": 131,
+    "unoptimized_steps": 15,
+    "steps": 7,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 6,
+    "nodes": 7,
+    "builds": 0,
+    "inputs": [
+      20,
+      36
+    ],
+    "expected": [
+      20,
+      36
+    ],
+    "output": "20\n36\n",
+    "outputs": [
+      [
+        3,
+        [
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    ],
+    "register_peak": 3,
+    "shared": 2,
+    "simplified": 6,
+    "rust_checked": true
+  },
+  "rolling": {
+    "title": "余额不能为负",
+    "source_bytes": 89,
+    "nsb_bytes": 188,
+    "nsp_bytes": 273,
+    "unoptimized_steps": 34,
+    "steps": 29,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 34,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      19
+    ],
+    "output": "19\n",
+    "outputs": [
+      [
+        2,
+        [],
+        [
+          32
+        ]
+      ]
+    ],
+    "register_peak": 7,
+    "shared": 5,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "polynomial": {
+    "title": "多项式求值",
+    "source_bytes": 98,
+    "nsb_bytes": 86,
+    "nsp_bytes": 187,
+    "unoptimized_steps": 18,
+    "steps": 13,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 13,
+    "builds": 0,
+    "inputs": [
+      3
+    ],
+    "expected": [
+      46
+    ],
+    "output": "46\n",
+    "outputs": [
+      [
+        3,
+        [],
+        [
+          11
+        ]
+      ]
+    ],
+    "register_peak": 5,
+    "shared": 2,
+    "simplified": 3,
+    "rust_checked": true
+  },
+  "guard": {
+    "title": "条件与除零保护",
+    "source_bytes": 125,
+    "nsb_bytes": 82,
+    "nsp_bytes": 212,
+    "unoptimized_steps": 12,
+    "steps": 10,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 13,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      -1
+    ],
+    "output": "-1\n",
+    "outputs": [
+      [
+        3,
+        [],
+        [
+          11
+        ]
+      ]
+    ],
+    "register_peak": 5,
+    "shared": 2,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "shared": {
+    "title": "一次计算，多处使用",
+    "source_bytes": 104,
+    "nsb_bytes": 55,
+    "nsp_bytes": 136,
+    "unoptimized_steps": 9,
+    "steps": 8,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 6,
+    "nodes": 8,
+    "builds": 0,
+    "inputs": [
+      3,
+      7
+    ],
+    "expected": [
+      21,
+      42
+    ],
+    "output": "21\n42\n",
+    "outputs": [
+      [
+        5,
+        [],
+        [
+          3
+        ]
+      ],
+      [
+        6,
+        [],
+        [
+          6
+        ]
+      ]
+    ],
+    "register_peak": 3,
+    "shared": 1,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "linear": {
+    "title": "线性变换与偏移",
+    "source_bytes": 104,
+    "nsb_bytes": 109,
+    "nsp_bytes": 207,
+    "unoptimized_steps": 23,
+    "steps": 17,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 5,
+    "nodes": 17,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      11,
+      8
+    ],
+    "output": "11\n8\n",
+    "outputs": [
+      [
+        4,
+        [
+          2
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    ],
+    "register_peak": 8,
+    "shared": 5,
+    "simplified": 1,
+    "rust_checked": true
+  },
+  "pairs": {
+    "title": "向量两两点积",
+    "source_bytes": 145,
+    "nsb_bytes": 100,
+    "nsp_bytes": 244,
+    "unoptimized_steps": 21,
+    "steps": 16,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 11,
+    "nodes": 16,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      5,
+      11,
+      11,
+      25
+    ],
+    "output": "5\n11\n11\n25\n",
+    "outputs": [
+      [
+        3,
+        [
+          2,
+          2
+        ],
+        [
+          11,
+          12,
+          13,
+          14
+        ]
+      ]
+    ],
+    "register_peak": 6,
+    "shared": 2,
+    "simplified": 3,
+    "rust_checked": true
+  },
+  "branch": {
+    "title": "选择较大值",
+    "source_bytes": 15,
+    "nsb_bytes": 71,
+    "nsp_bytes": 106,
+    "unoptimized_steps": 10,
+    "steps": 10,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 2,
+    "nodes": 11,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      4
+    ],
+    "output": "4\n",
+    "outputs": [
+      [
+        1,
+        [],
+        [
+          9
+        ]
+      ]
+    ],
+    "register_peak": 3,
+    "shared": 0,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "array": {
+    "title": "向量求和",
+    "source_bytes": 27,
+    "nsb_bytes": 86,
+    "nsp_bytes": 132,
+    "unoptimized_steps": 13,
+    "steps": 13,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 13,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      23
+    ],
+    "output": "23\n",
+    "outputs": [
+      [
+        1,
+        [],
+        [
+          11
+        ]
+      ]
+    ],
+    "register_peak": 6,
+    "shared": 0,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "add": {
+    "title": "读取两个输入",
+    "source_bytes": 22,
+    "nsb_bytes": 40,
+    "nsp_bytes": 79,
+    "unoptimized_steps": 5,
+    "steps": 5,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 5,
+    "builds": 0,
+    "inputs": [
+      17,
+      25
+    ],
+    "expected": [
+      42
+    ],
+    "output": "42\n",
+    "outputs": [
+      [
+        1,
+        [],
+        [
+          3
+        ]
+      ]
+    ],
+    "register_peak": 3,
+    "shared": 0,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "even": {
+    "title": "偶数之和",
+    "source_bytes": 69,
+    "nsb_bytes": 118,
+    "nsp_bytes": 196,
+    "unoptimized_steps": 117,
+    "steps": 112,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 20,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      30
+    ],
+    "output": "30\n",
+    "outputs": [
+      [
+        2,
+        [],
+        [
+          18
+        ]
+      ]
+    ],
+    "register_peak": 6,
+    "shared": 1,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "nested": {
+    "title": "嵌套求和",
+    "source_bytes": 61,
+    "nsb_bytes": 120,
+    "nsp_bytes": 189,
+    "unoptimized_steps": 107,
+    "steps": 102,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 20,
+    "builds": 0,
+    "inputs": [],
+    "expected": [
+      35
+    ],
+    "output": "35\n",
+    "outputs": [
+      [
+        2,
+        [],
+        [
+          18
+        ]
+      ]
+    ],
+    "register_peak": 7,
+    "shared": 1,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "affine": {
+    "title": "仿射函数",
+    "source_bytes": 20,
+    "nsb_bytes": 52,
+    "nsp_bytes": 92,
+    "unoptimized_steps": 7,
+    "steps": 7,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 7,
+    "builds": 0,
+    "inputs": [
+      4
+    ],
+    "expected": [
+      31
+    ],
+    "output": "31\n",
+    "outputs": [
+      [
+        1,
+        [],
+        [
+          5
+        ]
+      ]
+    ],
+    "register_peak": 3,
+    "shared": 0,
+    "simplified": 0,
+    "rust_checked": true
+  },
+  "series": {
+    "title": "前 n 项和加三",
+    "source_bytes": 24,
+    "nsb_bytes": 88,
+    "nsp_bytes": 131,
+    "unoptimized_steps": 33,
+    "steps": 33,
+    "peak_cells": 0,
+    "peak_depth": 0,
+    "output_bytes": 3,
+    "nodes": 14,
+    "builds": 0,
+    "inputs": [
+      6
+    ],
+    "expected": [
+      24
+    ],
+    "output": "24\n",
+    "outputs": [
+      [
+        1,
+        [],
+        [
+          12
+        ]
+      ]
+    ],
+    "register_peak": 4,
+    "shared": 0,
+    "simplified": 0,
+    "rust_checked": true
+  }
+}

@@ -1,0 +1,2 @@
+偶数(x) = x % 2 == 0
+out sum(i if 偶数(i) else 0 for i in 1..10)

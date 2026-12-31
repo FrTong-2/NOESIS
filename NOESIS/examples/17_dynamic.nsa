@@ -1,0 +1,28 @@
+# 动态分配链式栈 · 入栈后逐项释放
+@ 0
+0 const 0 1 1
+1 const 1 0 2
+2 const 2 4 3
+# push:
+3 store 0 2 4
+4 mov 3 0 5
+5 inc 0 6
+6 store 0 1 7
+7 inc 0 8
+8 mov 1 3 9
+9 dec 2 11 10
+# check:
+10 br 2 3 11
+# pop:
+11 br 1 12 20
+# take:
+12 load 4 1 13
+13 out 4 14
+14 store 1 9 15
+15 inc 1 16
+16 load 3 1 17
+17 store 1 9 18
+18 mov 1 3 19
+19 jump 11
+# done:
+20 halt

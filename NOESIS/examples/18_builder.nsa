@@ -1,0 +1,43 @@
+# 受权生成新节点 · 读模板并改写常量
+@ 0
+# Copy node 1 as data into memory, then redirect its edge to a new OUT node.
+0 const 0 1 1
+1 const 5 0 2
+2 inspect 2 0 5 3
+3 const 3 100 4
+4 store 5 3 5
+5 const 4 3 6
+6 const 6 6 7
+7 const 7 7 8
+8 mul 8 6 7 9
+9 store 4 8 10
+10 inc 4 11
+11 const 9 101 12
+12 store 4 9 13
+13 stage 5 2 14
+# [101, OUT, 5, 102] followed by [102, HALT]
+14 const 240 10 15
+15 const 241 101 16
+16 store 240 241 17
+17 inc 240 18
+18 const 241 8 19
+19 store 240 241 20
+20 inc 240 21
+21 const 241 5 22
+22 store 240 241 23
+23 inc 240 24
+24 const 241 102 25
+25 store 240 241 26
+26 inc 240 27
+27 const 241 102 28
+28 store 240 241 29
+29 inc 240 30
+30 const 241 0 31
+31 store 240 241 32
+32 const 10 10 33
+33 const 11 4 34
+34 stage 10 11 35
+35 const 10 14 36
+36 const 11 2 37
+37 stage 10 11 38
+38 publish 3

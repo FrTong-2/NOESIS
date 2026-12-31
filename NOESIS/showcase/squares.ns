@@ -1,0 +1,4 @@
+square(x) = x * x
+squares(n) = sum(square(i) for i in 1..n)
+
+out squares(input())

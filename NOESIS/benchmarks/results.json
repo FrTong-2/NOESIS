@@ -1,0 +1,566 @@
+{
+  "environment": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+    "logical_cpus": 16,
+    "versions": {
+      "tiktoken": "0.14.0",
+      "wasmtime": "51.0.0",
+      "cc": "cl.exe /O2"
+    }
+  },
+  "forms": {
+    "affine": {
+      "python": {
+        "bytes": 31,
+        "channel": "utf8",
+        "transmitted_bytes": 31,
+        "o200k_base": 14,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 693.68,
+        "serialize_ns": 68.0,
+        "engine": "python"
+      },
+      "c": {
+        "bytes": 35,
+        "channel": "utf8",
+        "transmitted_bytes": 35,
+        "o200k_base": 16,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 614.4,
+        "serialize_ns": 58.0,
+        "engine": "c"
+      },
+      "wasm": {
+        "bytes": 41,
+        "channel": "base64",
+        "transmitted_bytes": 56,
+        "o200k_base": 32,
+        "edit_bytes": 1,
+        "edit_bpe": 2,
+        "cases_per_kib": 524.49,
+        "wat_to_wasm_ns": 13675.0,
+        "serialize_ns": null,
+        "engine": "wasm"
+      },
+      "nsa": {
+        "bytes": 79,
+        "channel": "utf8",
+        "transmitted_bytes": 79,
+        "o200k_base": 54,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 272.2,
+        "serialize_ns": 5345.0,
+        "parse_ns": 57821.0,
+        "engine": "nvm"
+      },
+      "nsb": {
+        "bytes": 48,
+        "channel": "base64",
+        "transmitted_bytes": 64,
+        "o200k_base": 33,
+        "edit_bytes": 5,
+        "edit_bpe": 8,
+        "cases_per_kib": 448.0,
+        "serialize_ns": 8717.0,
+        "parse_ns": 45968.0,
+        "nsd_bytes": 24,
+        "engine": "nvm"
+      },
+      "graph": {
+        "bytes": 75,
+        "channel": "utf8",
+        "transmitted_bytes": 75,
+        "o200k_base": 60,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 286.72,
+        "serialize_ns": 5530.5,
+        "parse_ns": 33392.5,
+        "engine": "nvm"
+      },
+      "tokens": {
+        "bytes": 58,
+        "channel": "base64",
+        "transmitted_bytes": 80,
+        "o200k_base": 43,
+        "edit_bytes": 1,
+        "edit_bpe": 4,
+        "cases_per_kib": 370.76,
+        "serialize_ns": 10938.5,
+        "parse_ns": 49880.5,
+        "vocabulary_units": 29,
+        "engine": "nvm"
+      }
+    },
+    "series": {
+      "python": {
+        "bytes": 92,
+        "channel": "utf8",
+        "transmitted_bytes": 92,
+        "o200k_base": 32,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 233.74,
+        "serialize_ns": 57.0,
+        "engine": "python"
+      },
+      "c": {
+        "bytes": 93,
+        "channel": "utf8",
+        "transmitted_bytes": 93,
+        "o200k_base": 35,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 231.23,
+        "serialize_ns": 58.0,
+        "engine": "c"
+      },
+      "wasm": {
+        "bytes": 85,
+        "channel": "base64",
+        "transmitted_bytes": 116,
+        "o200k_base": 67,
+        "edit_bytes": 1,
+        "edit_bpe": 2,
+        "cases_per_kib": 252.99,
+        "wat_to_wasm_ns": 19300.5,
+        "serialize_ns": null,
+        "engine": "wasm"
+      },
+      "nsa": {
+        "bytes": 102,
+        "channel": "utf8",
+        "transmitted_bytes": 102,
+        "o200k_base": 72,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 210.82,
+        "serialize_ns": 7522.5,
+        "parse_ns": 75125.0,
+        "engine": "nvm"
+      },
+      "nsb": {
+        "bytes": 58,
+        "channel": "base64",
+        "transmitted_bytes": 80,
+        "o200k_base": 41,
+        "edit_bytes": 5,
+        "edit_bpe": 8,
+        "cases_per_kib": 370.76,
+        "serialize_ns": 12023.0,
+        "parse_ns": 61604.5,
+        "nsd_bytes": 24,
+        "engine": "nvm"
+      },
+      "graph": {
+        "bytes": 99,
+        "channel": "utf8",
+        "transmitted_bytes": 99,
+        "o200k_base": 80,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 217.21,
+        "serialize_ns": 6387.0,
+        "parse_ns": 42672.5,
+        "engine": "nvm"
+      },
+      "tokens": {
+        "bytes": 78,
+        "channel": "base64",
+        "transmitted_bytes": 104,
+        "o200k_base": 54,
+        "edit_bytes": 1,
+        "edit_bpe": 2,
+        "cases_per_kib": 275.69,
+        "serialize_ns": 13808.5,
+        "parse_ns": 63171.0,
+        "vocabulary_units": 39,
+        "engine": "nvm"
+      }
+    },
+    "fib": {
+      "python": {
+        "bytes": 95,
+        "channel": "utf8",
+        "transmitted_bytes": 95,
+        "o200k_base": 43,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 226.36,
+        "serialize_ns": 56.5,
+        "engine": "python"
+      },
+      "c": {
+        "bytes": 145,
+        "channel": "utf8",
+        "transmitted_bytes": 145,
+        "o200k_base": 56,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 148.3,
+        "serialize_ns": 57.0,
+        "engine": "c"
+      },
+      "wasm": {
+        "bytes": 103,
+        "channel": "base64",
+        "transmitted_bytes": 140,
+        "o200k_base": 82,
+        "edit_bytes": 1,
+        "edit_bpe": 2,
+        "cases_per_kib": 208.78,
+        "wat_to_wasm_ns": 20847.0,
+        "serialize_ns": null,
+        "engine": "wasm"
+      },
+      "nsa": {
+        "bytes": 140,
+        "channel": "utf8",
+        "transmitted_bytes": 140,
+        "o200k_base": 95,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 153.6,
+        "serialize_ns": 9227.0,
+        "parse_ns": 102867.0,
+        "engine": "nvm"
+      },
+      "nsb": {
+        "bytes": 71,
+        "channel": "base64",
+        "transmitted_bytes": 96,
+        "o200k_base": 54,
+        "edit_bytes": 5,
+        "edit_bpe": 7,
+        "cases_per_kib": 302.87,
+        "serialize_ns": 15833.0,
+        "parse_ns": 78403.0,
+        "nsd_bytes": 24,
+        "engine": "nvm"
+      },
+      "graph": {
+        "bytes": 133,
+        "channel": "utf8",
+        "transmitted_bytes": 133,
+        "o200k_base": 106,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 161.68,
+        "serialize_ns": 7546.0,
+        "parse_ns": 55932.0,
+        "engine": "nvm"
+      },
+      "tokens": {
+        "bytes": 104,
+        "channel": "base64",
+        "transmitted_bytes": 140,
+        "o200k_base": 69,
+        "edit_bytes": 1,
+        "edit_bpe": 1,
+        "cases_per_kib": 206.77,
+        "serialize_ns": 17918.0,
+        "parse_ns": 82538.0,
+        "vocabulary_units": 52,
+        "engine": "nvm"
+      }
+    }
+  },
+  "runs": {
+    "affine": {
+      "python": {
+        "tested": 21,
+        "reps": 105000,
+        "median_ns": 82.82,
+        "samples_ns": [
+          83.20857142857143,
+          80.44571428571429,
+          81.64857142857143,
+          82.95238095238095,
+          82.82285714285715
+        ],
+        "peak_process_bytes": 21766144,
+        "two_process_ns": [
+          42.551904761904765,
+          43.23952380952381,
+          43.331428571428575
+        ],
+        "throughput_ratio": 1.915
+      },
+      "c": {
+        "tested": 21,
+        "reps": 21000,
+        "median_ns": 427.61,
+        "samples_ns": [
+          434.4047619047619,
+          420.95238095238096,
+          427.6142857142857,
+          419.9428571428571,
+          469.84285714285716
+        ],
+        "peak_process_bytes": 21630976,
+        "two_process_ns": [
+          237.06666666666666,
+          221.33095238095237,
+          236.50714285714287
+        ],
+        "throughput_ratio": 1.808
+      },
+      "wasm": {
+        "tested": 21,
+        "reps": 1050,
+        "median_ns": 30496.67,
+        "samples_ns": [
+          31801.904761904763,
+          29402.380952380954,
+          28537.333333333332,
+          31840.0,
+          30496.666666666668
+        ],
+        "peak_process_bytes": 33640448,
+        "two_process_ns": [
+          15244.714285714286,
+          15189.952380952382,
+          15497.285714285714
+        ],
+        "throughput_ratio": 2.0
+      },
+      "nvm": {
+        "tested": 21,
+        "reps": 420,
+        "median_ns": 9003.33,
+        "samples_ns": [
+          8329.285714285714,
+          9003.333333333334,
+          9047.857142857143,
+          9393.57142857143,
+          8675.0
+        ],
+        "peak_process_bytes": 26042368,
+        "two_process_ns": [
+          4490.714285714285,
+          4319.642857142857,
+          4498.0952380952385
+        ],
+        "throughput_ratio": 2.005
+      }
+    },
+    "series": {
+      "python": {
+        "tested": 21,
+        "reps": 105000,
+        "median_ns": 385.28,
+        "samples_ns": [
+          371.01142857142855,
+          370.76761904761906,
+          392.4971428571429,
+          386.18666666666667,
+          385.28
+        ],
+        "peak_process_bytes": 21647360,
+        "two_process_ns": [
+          190.97761904761904,
+          191.78095238095239,
+          193.99380952380952
+        ],
+        "throughput_ratio": 2.009
+      },
+      "c": {
+        "tested": 21,
+        "reps": 21000,
+        "median_ns": 441.83,
+        "samples_ns": [
+          438.26666666666665,
+          441.8333333333333,
+          430.29047619047617,
+          451.9190476190476,
+          477.8142857142857
+        ],
+        "peak_process_bytes": 21676032,
+        "two_process_ns": [
+          237.8190476190476,
+          237.90238095238095,
+          241.44761904761904
+        ],
+        "throughput_ratio": 1.857
+      },
+      "wasm": {
+        "tested": 21,
+        "reps": 1050,
+        "median_ns": 29987.14,
+        "samples_ns": [
+          30396.095238095237,
+          29987.14285714286,
+          29938.0,
+          30145.238095238095,
+          29142.190476190477
+        ],
+        "peak_process_bytes": 33857536,
+        "two_process_ns": [
+          14768.52380952381,
+          15244.619047619048,
+          14931.952380952382
+        ],
+        "throughput_ratio": 2.008
+      },
+      "nvm": {
+        "tested": 21,
+        "reps": 420,
+        "median_ns": 36651.9,
+        "samples_ns": [
+          36538.09523809524,
+          36759.04761904762,
+          36651.90476190476,
+          36408.80952380953,
+          36675.23809523809
+        ],
+        "peak_process_bytes": 26112000,
+        "two_process_ns": [
+          19490.119047619046,
+          19432.619047619046,
+          19588.690476190477
+        ],
+        "throughput_ratio": 1.881
+      }
+    },
+    "fib": {
+      "python": {
+        "tested": 21,
+        "reps": 105000,
+        "median_ns": 452.15,
+        "samples_ns": [
+          443.35809523809525,
+          441.1904761904762,
+          452.15238095238095,
+          456.5180952380952,
+          454.1533333333333
+        ],
+        "peak_process_bytes": 21729280,
+        "two_process_ns": [
+          224.46428571428572,
+          230.4652380952381,
+          228.41285714285715
+        ],
+        "throughput_ratio": 1.98
+      },
+      "c": {
+        "tested": 21,
+        "reps": 21000,
+        "median_ns": 431.08,
+        "samples_ns": [
+          427.51428571428573,
+          424.93809523809523,
+          445.6047619047619,
+          431.0809523809524,
+          633.5238095238095
+        ],
+        "peak_process_bytes": 21708800,
+        "two_process_ns": [
+          234.95238095238096,
+          229.43571428571428,
+          245.7952380952381
+        ],
+        "throughput_ratio": 1.835
+      },
+      "wasm": {
+        "tested": 21,
+        "reps": 1050,
+        "median_ns": 28407.9,
+        "samples_ns": [
+          29251.14285714286,
+          28833.333333333332,
+          27343.14285714286,
+          28407.904761904763,
+          27661.809523809523
+        ],
+        "peak_process_bytes": 33816576,
+        "two_process_ns": [
+          14301.904761904761,
+          14258.380952380952,
+          14322.809523809523
+        ],
+        "throughput_ratio": 1.986
+      },
+      "nvm": {
+        "tested": 21,
+        "reps": 420,
+        "median_ns": 54154.52,
+        "samples_ns": [
+          54443.57142857143,
+          54297.857142857145,
+          54135.23809523809,
+          54154.52380952381,
+          54039.28571428572
+        ],
+        "peak_process_bytes": 26124288,
+        "two_process_ns": [
+          29445.119047619046,
+          29245.595238095237,
+          27624.761904761905
+        ],
+        "throughput_ratio": 1.852
+      }
+    }
+  },
+  "noise": {
+    "affine": {
+      "trials": 300,
+      "counts_valid_exact": {
+        "raw": [
+          148,
+          68
+        ],
+        "masked": [
+          300,
+          136
+        ]
+      },
+      "blocked": 200,
+      "slots": 4800
+    },
+    "series": {
+      "trials": 300,
+      "counts_valid_exact": {
+        "raw": [
+          97,
+          37
+        ],
+        "masked": [
+          300,
+          108
+        ]
+      },
+      "blocked": 329,
+      "slots": 6600
+    },
+    "fib": {
+      "trials": 300,
+      "counts_valid_exact": {
+        "raw": [
+          80,
+          25
+        ],
+        "masked": [
+          300,
+          81
+        ]
+      },
+      "blocked": 378,
+      "slots": 8700
+    }
+  },
+  "model_trials": {
+    "python": null,
+    "c": null,
+    "wasm": null,
+    "nsa": null,
+    "nsb": null,
+    "graph": null,
+    "tokens": null
+  },
+  "unavailable": {}
+}
